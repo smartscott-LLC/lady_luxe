@@ -1,0 +1,100 @@
+.page {
+  min-height: 100vh;
+  padding: 7rem 1.5rem 4rem;
+  background: var(--ll-midnight);
+  color: var(--ll-cream);
+}
+
+.inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ll-gold-soft);
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-family: var(--ll-font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: var(--ll-gold);
+  margin-bottom: 0.75rem;
+}
+
+.sub {
+  font-weight: 300;
+  color: var(--ll-cream);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.formWrap {
+  max-width: 26rem;
+  margin: 0 auto 2.25rem;
+  text-align: left;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: left;
+  max-width: 30rem;
+  margin: 0 auto 2.25rem;
+}
+
+.perk {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  color: var(--ll-cream);
+  line-height: 1.6;
+}
+
+.perk strong {
+  color: var(--ll-gold-soft);
+  font-weight: 500;
+}
+
+.star {
+  color: var(--ll-gold);
+  font-size: 0.7rem;
+  margin-top: 0.35rem;
+}
+
+.disc {
+  font-size: 0.78rem;
+  color: rgba(237, 231, 199, 0.55);
+  line-height: 1.7;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.disc a {
+  color: var(--ll-gold-soft);
+  text-decoration: none;
+}
+
+.disc a:hover {
+  text-decoration: underline;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--ll-gold-soft);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}

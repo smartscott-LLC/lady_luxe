@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/club",
     "/returns",
     "/privacy",
+    "/newsletter",
     "/returns",
   ].map((p) => ({
     url: `${BASE}${p}`,

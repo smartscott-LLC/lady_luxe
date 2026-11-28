@@ -61,7 +61,7 @@ export default function SiteFooter() {
             </p>
           </div>
           <div className="col-lg-5 col-md-8">
-            <h3 className="ll-eyebrow mb-4">The Private List</h3>
+            <h3 className="ll-eyebrow mb-4"><Link href="/newsletter">The Private List</Link></h3>
             <p style={{ color: "rgba(237,231,199,.65)", fontSize: ".92rem" }}>
               Collection previews and archive releases, before anyone else. One letter a month —
               lifestyle, fashion notes, new releases &amp; member perks.
