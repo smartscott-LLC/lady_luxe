@@ -10,9 +10,9 @@ import { SOCIAL_URLS } from "@/lib/socials";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ladyluxeclub.com"),
-  title: "Lady Luxe — Maison de Couture",
+  title: "Lady Luxe — You deserve to be seen",
   description:
-    "A maison de couture for the midnight hours. Evening wear in garnet, amaranth and gold — cut, finished and archived by hand.",
+    "A maison de couture for the midnight hours. You deserve to be seen — luxury eveningwear in garnet, amaranth and gold, cut, finished and archived by hand.",
   openGraph: {
     type: "website",
     siteName: "Lady Luxe",
@@ -94,7 +94,7 @@ export default function RootLayout({
               logo: "https://www.ladyluxeclub.com/brand/lady-luxe-emblem.webp",
               description:
                 "A maison de couture for the midnight hours — evening wear composed, numbered and archived by the house.",
-              slogan: "Elegance not extravagance",
+              slogan: "You deserve to be seen.",
               email: "info@ladyluxeclub.com",
               address: {
                 "@type": "PostalAddress",

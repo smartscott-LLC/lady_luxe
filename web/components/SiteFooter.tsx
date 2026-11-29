@@ -10,7 +10,7 @@ const DESKS = [
 ];
 
 const MOTTO =
-  "Elegance not extravagance, inclusive not exclusive, and encourageable not incorrigible.";
+  "Elegance not extravagance, inclusive not exclusive, and encourageable not incorrigible. You deserve to be seen.";
 
 /** Shared footer on every page. */
 export default function SiteFooter() {
