@@ -38,6 +38,11 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
     };
   }, [hovering, count]);
 
+  const play = (i: number) => {
+    const v = videoRefs.current[i];
+    if (v) v.play().catch(() => {});
+  };
+
   const stop = (i: number) => {
     const v = videoRefs.current[i];
     if (v) v.pause(); // pause, never reset
