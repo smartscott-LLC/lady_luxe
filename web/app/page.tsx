@@ -233,6 +233,38 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===================== CLOTHES FOR KIDS ===================== */}
+      <section aria-label="Clothes for Kids" className="ll-band ll-reveal">
+        <div className="container text-center" style={{ padding: "2.75rem 1rem" }}>
+          <p className="ll-eyebrow mb-2">Clothes for Kids</p>
+          <h2 className="ll-script" style={{ fontSize: "clamp(1.7rem, 3.2vw, 2.4rem)", marginBottom: "0.5rem" }}>
+            One dollar. One child dressed.
+          </h2>
+          <p style={{ color: "var(--ll-cream-70)", fontWeight: 300, maxWidth: "34rem", margin: "0 auto 1.5rem" }}>
+            A small kindness from the maison — a one-dollar gift toward
+            dressing a child in need. Added to any order or given alone.
+          </p>
+          <Link
+            href="/product/LL-GIFT-CLOTHESFORKIDS"
+            className="ll-brand-logo"
+            style={{
+              display: "inline-block",
+              color: "#30001a",
+              background: "var(--ll-gold)",
+              padding: "0.9rem 2.2rem",
+              borderRadius: "8px",
+              textDecoration: "none",
+              fontFamily: "var(--ll-font-body)",
+              fontSize: "0.85rem",
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+            }}
+          >
+            Give $1
+          </Link>
+        </div>
+      </section>
+
       {/* ===================== MAISON ===================== */}
       <section id="maison" className="section section-lg ll-reveal" aria-label="The maison">
         <div className="container">
