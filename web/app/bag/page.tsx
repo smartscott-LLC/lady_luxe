@@ -95,7 +95,14 @@ export default function BagPage() {
   const display = priced ?? [];
   const subtotal = display.reduce((s, l) => s + l.price * l.quantity, 0);
   const duty = display.reduce((s, l) => s + l.price * l.quantity * l.duty_rate, 0);
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : FLAT_SHIPPING;
+  // donations ride free — the client math mirrors the server's rule so
+  // the bag never threatens a shipping charge on a gift
+  const donationTotal = display
+    .filter((l) => l.sku.startsWith("LL-GIFT-"))
+    .reduce((s, l) => s + l.price * l.quantity, 0);
+  const shippable = Math.max(0, subtotal - donationTotal);
+  const shipping =
+    shippable === 0 || shippable >= FREE_SHIPPING_OVER ? 0 : FLAT_SHIPPING;
   const total = subtotal + duty + shipping;
 
   if (lines === null || priced === null) {
