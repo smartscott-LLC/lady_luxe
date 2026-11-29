@@ -3,12 +3,106 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com); dates in UTC-6.
 
+## [2026-11-29] — the money path closed, the motion rule final
+
+### Fixed
+- **The checkout was in sandbox mode** until Nov 28 — the Nov 24 "paid" order
+  carried a squareupsandbox receipt and no email (the letters didn't exist
+  yet). Production secrets + location swapped in; the fake-nonce probe now
+  confirms production (Card nonce not found, not UNAUTHORIZED)
+- **The order insert had silently dropped the `total` column** — the ledger
+  stored $0.00 while the charge was $0.90 (v20 restores it; the two test rows
+  backfilled)
+- **The Royal Velvet / Noir & Ivory storage images were uploaded crossed** —
+  each filename held the other ensemble's look; all four overwritten
+  byte-proven (origin sizes swapped)
+- The gift band was rendering semi-transparent (a reveal animation that
+  never fired on the injected section) and the bag threatened $9.95
+  shipping on a $1 gift — both fixed; the donation rule now lives in the
+  server, the checkout page and the bag alike
+
+### Added
+- **The money path closed with real money**: the $1 Clothes for Kids test —
+  charge in banking, the customer letter, the owner ops note
+  (ORDER_NOTIFY_EMAIL=owner@ladyluxeclub.com, built into the function),
+  the production receipt, the ledger reconciled
+- **The $1 Clothes for Kids gift tile** — footer link + homepage band;
+  donations ride free (no shipping, no duty), excluded from the feeds and
+  The Collection grid; the wholesale column widened to numeric(12,4) so
+  the generated retail lands on the dollar
+- **The social profiles**: the six real handles in the footer and the
+  Organization schema (sameAs + address + email); the dead handles removed
+- **The Privacy Policy** (`/privacy`) — ported from the house's own
+  template, rewritten to reflect the storefront
+- **The Collection** (`/products`) — the full catalog on one page, in the
+  sitemap and the footer
+
+### Changed
+- **The motion rule, final**: the cards show the FILM PAUSED AT ITS OWN
+  FIRST FRAME as the resting state — never the webp still; hover takes
+  off from the exact frame on display; mouse-leave pauses and holds;
+  never more than one card in motion. Autoplay modes of every kind are
+  gone — do not re-add them (the continuous-motion attempt crashed the
+  room: fifteen simultaneous decodes)
+- The footer strip lit: functional links in soft gold, the strip lifted
+  from 40% to 68% cream
+
+## [2026-11-28] — SEO: the four deliverables
+
+### Added
+- Merchant-grade Product JSON-LD (shippingDetails + hasMerchantReturnPolicy,
+  server-rendered) and per-product generateMetadata — the merchant-listing
+  warnings clear without Merchant Center
+- **`/api/feeds/pinterest.csv`** — the policy-safe catalog feed (ensembles
+  lead, bridal/corsets/robes follow, hard-flagged houses excluded,
+  adult=false, quoted USD prices) — tested: 93 rows, zero parsing errors
+- `scripts/export-marketplaces.ts` → `exports/marketplace-export.csv` —
+  the top 15 by true margin for Poshmark/eBay
+- `scripts/generate-pin-copy.ts` → `exports/pinterest-pins.json` — 39 pins
+  (13 pieces × 3 boards); The Midnight Collection curated for real (it had
+  sat empty since seeding)
+- `web/lib/policy-safe.ts` — the sanitizer every listing speaks through
+
+### Fixed
+- The Club page crashed for every visitor (React #310 — a hook after an
+  early return); all hooks now precede the conditional returns
+- The welcome letter route's PostgREST upsert and the consent bridge's
+  member sync
+
+## [2026-11-27] — launch day + the email flows
+
+### Added
+- **The email system (Resend, ladyluxeclub.com verified)**: the order
+  thank-you (checkout function), the Club welcome, the Private List
+  confirmation, the branded unsubscribe flow (confirm page + one-click),
+  the consent bridge between the Club tick and the list
+- The `members` measurement + token columns (the unsubscribe + fitting
+  room keys)
+- Club signup `emailRedirectTo` → /auth/confirm; the members trigger now
+  carries marketing_consent
+
+## [2026-11-26] — launch + the house rules
+
+### Added
+- **LAUNCHED** — DNS live (ladyluxe.club connected), Vercel serving
+  production, the first real traffic
+- **Returns & Delivery** (`/returns`) — the maison's terms with the Kansas
+  City returns desk
+- The Square webhook receiver hardened (200 on every accepted event) —
+  the sandbox era diagnosed via its receipts
+
+## [2026-11-25] — the catalog at scale
+- 385 live products (the house imports + the component pieces), the
+  $45-floor curation executed, the AlterEgo dropship confirmed
+
 ## [Unreleased]
 
 ### In progress
-- BN6673 Burgundy Peignoir turntable rendering (~58 SPARK)
-- Storefront product pages with hover-film playback (manifest-driven pose
-  snapping, hover play / pause-not-resume via the brand engine)
+- The fitting room (`fitting-room` branch): the R3F avatar, the
+  measurement-driven skeleton, the Atelier rail (23 garments) — awaiting
+  the owner's walkthrough and merge
+- The Concierge button — the design conversation is with the owner
+
 
 ### Added (2026-11-19)
 - **Four products live with 360° turntable films**: Sasha Set BN6715, YX880
