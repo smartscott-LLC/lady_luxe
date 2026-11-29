@@ -17,6 +17,7 @@ async function ProductsGrid() {
     .from("products")
     .select("sku, name, supplier_sku, retail_price, media")
     .eq("status", "live")
+    .not("sku", "like", "LL-GIFT-%")
     .order("created_at", { ascending: false });
 
   const products = data ?? [];

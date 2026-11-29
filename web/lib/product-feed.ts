@@ -142,6 +142,7 @@ async function fetchProductItems(): Promise<FeedItem[]> {
   const items: FeedItem[] = [];
   for (const row of rows) {
     if (ENSEMBLE_ONLY.has(row.sku)) continue; // sold only as part of a set
+    if (row.sku.startsWith("LL-GIFT-")) continue; // gifts are given, not merchandised
     const media = Array.isArray(row.media) ? (row.media as { type?: string; url?: string }[]) : [];
     const image =
       media.find((m) => m.type === "image" && m.url)?.url ??
