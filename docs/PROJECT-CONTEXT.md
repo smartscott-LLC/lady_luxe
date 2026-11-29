@@ -386,6 +386,27 @@ Turntable Studio (localhost:3002) ──spawns──▶ generate_turntable.py �
   after the reboot. The X20559 white-robe film was re-rendered white
   (Fast, seam RMS 2.27) and overwritten in place.
 
+- 2026-11-29: **The money path closed with real money.** The sandbox era
+  ended: the checkout function's secrets carried sandbox credentials
+  until Nov 28 (the Nov 24 "paid" order was a sandbox receipt —
+  squareupsandbox.com — no banking record, and no letter because the
+  email flows didn't exist yet). The owner swapped in the production
+  secrets + location; the fake-nonce probe now confirms production
+  (UNAUTHORIZED → Card nonce not found). Two real $1 Clothes-for-Kids
+  test orders charged $0.90 each (member discount) with production
+  receipts (squareup.com), both letters firing — customer + the owner
+  ops note (ORDER_NOTIFY_EMAIL=owner@ladyluxeclub.com, built into the
+  function). Two bugs found and fixed in the process: (1) the order
+  INSERT had silently dropped the total column (the ledger stored $0.00
+  while the charge was $0.90 — v20 restores it; the two rows
+  backfilled); (2) the Royal Velvet / Noir & Ivory storage images were
+  uploaded crossed (each filename held the other's look — overwritten
+  byte-proven). The Square receipt branding is a dashboard setting
+  (business name = Lady Luxe); the card statement shows
+  ladyluxeclub.com. The $1 Clothes for Kids gift tile lives in the
+  footer + homepage band, rides free (no shipping, no duty), and stays
+  out of the feeds and The Collection grid.
+
 ## AlterEgo drop-ship & fulfilment (supplier facts, Nov 25)
 
 The full AlterEgo feed + stock file live at alterego-lingerie.com/resource/
