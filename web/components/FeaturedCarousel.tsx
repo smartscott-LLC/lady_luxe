@@ -38,16 +38,10 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
     };
   }, [hovering, count]);
 
-  // the stage's rule: the leading card is always in motion — it plays on
-  // arrival and takes the motion with it through every rotation; the
-  // resting cards hold their frame until the sweep brings them forward
-  useEffect(() => {
-    if (count === 0) return;
-    videoRefs.current.forEach((v, i) => {
-      if (i === active) v?.play().catch(() => {});
-      else v?.pause();
-    });
-  }, [active, count]);
+  const stop = (i: number) => {
+    const v = videoRefs.current[i];
+    if (v) v.pause(); // pause, never reset
+  };
 
   const offset = (i: number) => {
     let d = i - active;
@@ -81,6 +75,8 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
               key={item.sku}
               className={cls}
               style={{ ["--d" as string]: d }}
+              onMouseEnter={() => play(i)}
+              onMouseLeave={() => stop(i)}
             >
               <Link
                 href={`/product/${item.sku}?from=featured`}
