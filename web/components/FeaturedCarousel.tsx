@@ -38,12 +38,16 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
     };
   }, [hovering, count]);
 
-  // every card in motion from the moment the stage mounts — no hover,
-  // no center-only gating; the carousel rotates which one leads
+  // the stage's rule: the leading card is always in motion — it plays on
+  // arrival and takes the motion with it through every rotation; the
+  // resting cards hold their frame until the sweep brings them forward
   useEffect(() => {
     if (count === 0) return;
-    videoRefs.current.forEach((v) => v?.play().catch(() => {}));
-  }, [count]);
+    videoRefs.current.forEach((v, i) => {
+      if (i === active) v?.play().catch(() => {});
+      else v?.pause();
+    });
+  }, [active, count]);
 
   const offset = (i: number) => {
     let d = i - active;
