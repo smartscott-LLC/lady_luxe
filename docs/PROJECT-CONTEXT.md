@@ -407,6 +407,20 @@ Turntable Studio (localhost:3002) ──spawns──▶ generate_turntable.py �
   footer + homepage band, rides free (no shipping, no duty), and stays
   out of the feeds and The Collection grid.
 
+- 2026-11-29 (later): **The motion rule, final — and the reason behind it.**
+  The cards (ensembles, featured grid, carousel) show the FILM PAUSED AT
+  ITS OWN FIRST FRAME as the resting state — never the webp product
+  still, which snapped to the video on hover and read as a cheap
+  overlay swap. Hover takes off from the exact frame on display;
+  mouse-leave pauses and holds; never more than one card in motion.
+  The owner's words: "the difference in someone thinking we just
+  switched a video out with the image as a type of overlay and the
+  model looking like it literally came to life right on the screen."
+  The engine loads metadata + the 0.001s seek per card (a few hundred
+  KB, not whole files); autoplay modes of every kind are gone — do not
+  re-add them. The webp poster attributes were removed from all three
+  surfaces; engine cache-bust v7.
+
 ## AlterEgo drop-ship & fulfilment (supplier facts, Nov 25)
 
 The full AlterEgo feed + stock file live at alterego-lingerie.com/resource/
