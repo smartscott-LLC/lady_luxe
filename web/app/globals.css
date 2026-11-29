@@ -24,6 +24,16 @@ body {
   gap: .75rem 2rem;
   justify-content: space-between;
   align-items: center;
-  color: rgba(237, 231, 199, .4);
+  color: rgba(237, 231, 199, .68);
   font-size: .8rem;
+}
+
+.ll-footer-bottom a {
+  color: var(--ll-gold-soft, #E8C558);
+  text-decoration: none;
+}
+
+.ll-footer-bottom a:hover {
+  color: var(--ll-gold, #D4AF37);
+  text-decoration: underline;
 }
