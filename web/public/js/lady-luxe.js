@@ -19,8 +19,11 @@
 
     var bar = card.querySelector('.ll-video-card__progress i');
 
-    /* lazy: only fetch data when the card is near the viewport */
-    video.preload = 'none';
+    /* the resting card shows the video's OWN first frame — metadata
+       loads the header, the 0.001s seek pulls the opening frames, and
+       the take-off on hover starts from the exact frame on display:
+       no still image, no snap */
+    video.preload = 'metadata';
     video.loop = true;
     video.muted = true;
     video.defaultMuted = true;

@@ -49,7 +49,6 @@ async function EnsemblesCollection() {
                     loop
                     playsInline
                     preload="metadata"
-                    poster={img}
                   >
                     <source src={film.mp4} type="video/mp4" />
                   </video>

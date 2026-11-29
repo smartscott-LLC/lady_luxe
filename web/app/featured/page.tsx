@@ -70,8 +70,7 @@ async function FeaturedGrid() {
                   muted
                   loop
                   playsInline
-                  preload="none"
-                  poster={item.poster ?? ""}
+                  preload="metadata"
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
                 >
                   <source src={item.mp4} type="video/mp4" />

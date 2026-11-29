@@ -97,7 +97,6 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
                   loop
                   playsInline
                   preload="metadata"
-                  poster={item.poster ?? undefined}
                 >
                   <source src={item.mp4} type="video/mp4" />
                   {item.webm ? <source src={item.webm} type="video/webm" /> : null}
