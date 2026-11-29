@@ -181,7 +181,13 @@ export default function CheckoutPage() {
   }, [loaded, cart.length]);
 
   const subtotal = cart.reduce((s, l) => s + l.price * l.quantity, 0);
-  const shipping = subtotal >= 150 || subtotal === 0 ? 0 : 9.95;
+  // donations ride free — the client math mirrors the server's rule so
+  // the pre-email display never threatens a shipping charge on a gift
+  const donationTotal = cart
+    .filter((l) => l.sku.startsWith("LL-GIFT-"))
+    .reduce((s, l) => s + l.price * l.quantity, 0);
+  const shippable = Math.max(0, subtotal - donationTotal);
+  const shipping = shippable >= 150 || shippable === 0 ? 0 : 9.95;
 
   // The server prices the cart — the totals the member sees are the
   // totals Square charges. A dry-run persists nothing and carries the

@@ -234,7 +234,7 @@ export default function Home() {
       </section>
 
       {/* ===================== CLOTHES FOR KIDS ===================== */}
-      <section aria-label="Clothes for Kids" className="ll-band ll-reveal">
+      <section aria-label="Clothes for Kids">
         <div className="container text-center" style={{ padding: "2.75rem 1rem" }}>
           <p className="ll-eyebrow mb-2">Clothes for Kids</p>
           <h2 className="ll-script" style={{ fontSize: "clamp(1.7rem, 3.2vw, 2.4rem)", marginBottom: "0.5rem" }}>
@@ -246,18 +246,19 @@ export default function Home() {
           </p>
           <Link
             href="/product/LL-GIFT-CLOTHESFORKIDS"
-            className="ll-brand-logo"
             style={{
               display: "inline-block",
               color: "#30001a",
-              background: "var(--ll-gold)",
-              padding: "0.9rem 2.2rem",
+              background: "linear-gradient(135deg, var(--ll-gold-soft), var(--ll-gold))",
+              padding: "0.95rem 2.4rem",
               borderRadius: "8px",
               textDecoration: "none",
               fontFamily: "var(--ll-font-body)",
-              fontSize: "0.85rem",
+              fontSize: "0.88rem",
+              fontWeight: 600,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
+              boxShadow: "0 6px 22px rgba(212, 175, 55, 0.3)",
             }}
           >
             Give $1
