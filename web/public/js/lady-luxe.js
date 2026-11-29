@@ -20,8 +20,8 @@
     var always = card.hasAttribute('data-ll-autoplay');
     var bar = card.querySelector('.ll-video-card__progress i');
 
-    /* always-motion cards: the video IS the image — plays while in view,
-       pauses when scrolled away, never waits for a hover */
+    /* always-motion cards: the video IS the image — continuous motion,
+       no hover, no pause; the clip loops from the moment it binds */
     if (always && !REDUCED) {
       video.preload = 'metadata';
       video.loop = true;
@@ -34,22 +34,8 @@
           bar.style.width = (video.currentTime / video.duration) * 100 + '%';
         }
       });
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) {
-              var p = video.play();
-              if (p && p.catch) p.catch(function () {});
-            } else {
-              video.pause();
-            }
-          });
-        }, { rootMargin: '120px' });
-        io.observe(card);
-      } else {
-        var p0 = video.play();
-        if (p0 && p0.catch) p0.catch(function () {});
-      }
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
       return;
     }
 

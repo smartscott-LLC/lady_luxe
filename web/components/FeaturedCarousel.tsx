@@ -38,26 +38,12 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
     };
   }, [hovering, count]);
 
-  const play = (i: number) => {
-    const v = videoRefs.current[i];
-    if (v) v.play().catch(() => {});
-  };
-
-  // the center card IS the moving image — it plays on arrival and after
-  // every rotation; hover still takes over for the touched card
+  // every card in motion from the moment the stage mounts — no hover,
+  // no center-only gating; the carousel rotates which one leads
   useEffect(() => {
-    if (hovering || count === 0) return;
-    const v = videoRefs.current[active];
-    if (v) v.play().catch(() => {});
-    videoRefs.current.forEach((other, i) => {
-      if (i !== active && other) other.pause(); // pause, never reset
-    });
-  }, [active, hovering, count]);
-
-  const stop = (i: number) => {
-    const v = videoRefs.current[i];
-    if (v) v.pause(); // pause, never reset
-  };
+    if (count === 0) return;
+    videoRefs.current.forEach((v) => v?.play().catch(() => {}));
+  }, [count]);
 
   const offset = (i: number) => {
     let d = i - active;
@@ -91,8 +77,6 @@ export default function FeaturedCarousel({ items }: { items: FeaturedItem[] }) {
               key={item.sku}
               className={cls}
               style={{ ["--d" as string]: d }}
-              onMouseEnter={() => play(i)}
-              onMouseLeave={() => stop(i)}
             >
               <Link
                 href={`/product/${item.sku}?from=featured`}
