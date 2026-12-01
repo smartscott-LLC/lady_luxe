@@ -95,6 +95,15 @@ export default function CheckoutPage() {
   >("idle");
   const [result, setResult] = useState<OrderResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [addr, setAddr] = useState({
+    name: "",
+    line1: "",
+    line2: "",
+    city: "",
+    state: "",
+    postal: "",
+    country: "United States",
+  });
   const cardRef = useRef<{
     tokenize: () => Promise<{ status: string; token?: string; errors?: unknown[] }>;
   } | null>(null);
@@ -243,6 +252,10 @@ export default function CheckoutPage() {
       setError("Enter a valid email for the receipt.");
       return;
     }
+    if (!addr.name.trim() || !addr.line1.trim() || !addr.city.trim() || !addr.postal.trim() || !addr.country.trim()) {
+      setError("Enter the shipping address — the parcel needs a door.");
+      return;
+    }
     if (!cardRef.current) {
       setError("Card form is not ready yet.");
       return;
@@ -267,6 +280,15 @@ export default function CheckoutPage() {
           body: JSON.stringify({
             email,
             paymentToken: tokenize.token,
+            shippingAddress: {
+              name: addr.name.trim(),
+              line1: addr.line1.trim(),
+              line2: addr.line2.trim(),
+              city: addr.city.trim(),
+              state: addr.state.trim(),
+              postal: addr.postal.trim(),
+              country: addr.country.trim(),
+            },
             items: cart.map((l) => ({
               sku: l.sku,
               variant: l.variant,
@@ -433,6 +455,85 @@ export default function CheckoutPage() {
             </div>
 
             <div className={styles.panel}>
+              <label className={styles.label}>
+                Where the parcel goes — full name
+                <input
+                  value={addr.name}
+                  onChange={(e) => setAddr({ ...addr, name: e.target.value })}
+                  className={styles.email}
+                  placeholder="The name on the door"
+                />
+              </label>
+              <label className={styles.label}>
+                Address
+                <input
+                  value={addr.line1}
+                  onChange={(e) => setAddr({ ...addr, line1: e.target.value })}
+                  className={styles.email}
+                  placeholder="Street and number"
+                />
+              </label>
+              <input
+                value={addr.line2}
+                onChange={(e) => setAddr({ ...addr, line2: e.target.value })}
+                className={styles.email}
+                placeholder="Apartment, suite, unit — optional"
+                style={{ marginBottom: "0.9rem" }}
+              />
+              <label className={styles.label}>
+                City
+                <input
+                  value={addr.city}
+                  onChange={(e) => setAddr({ ...addr, city: e.target.value })}
+                  className={styles.email}
+                />
+              </label>
+              <div className={styles.addrRow}>
+                <label className={styles.label}>
+                  State / Province
+                  <input
+                    value={addr.state}
+                    onChange={(e) => setAddr({ ...addr, state: e.target.value })}
+                    className={styles.email}
+                  />
+                </label>
+                <label className={styles.label}>
+                  Postal code
+                  <input
+                    value={addr.postal}
+                    onChange={(e) => setAddr({ ...addr, postal: e.target.value })}
+                    className={styles.email}
+                  />
+                </label>
+              </div>
+              <label className={styles.label}>
+                Country
+                <select
+                  value={addr.country}
+                  onChange={(e) => setAddr({ ...addr, country: e.target.value })}
+                  className={styles.email}
+                >
+                  <option>United States</option>
+                  <option>Canada</option>
+                  <option>United Kingdom</option>
+                  <option>Germany</option>
+                  <option>France</option>
+                  <option>Italy</option>
+                  <option>Spain</option>
+                  <option>Netherlands</option>
+                  <option>Ireland</option>
+                  <option>Belgium</option>
+                  <option>Austria</option>
+                  <option>Portugal</option>
+                  <option>Sweden</option>
+                  <option>Denmark</option>
+                  <option>Finland</option>
+                  <option>Poland</option>
+                  <option>Greece</option>
+                  <option>Australia</option>
+                  <option>New Zealand</option>
+                </select>
+              </label>
               <label className={styles.label}>
                 Email
                 <input
