@@ -5,35 +5,42 @@
  *
  * Change the URL in the manifest, the site serves it — no deploy.
  *
- * The read is cached at module level for 5 minutes: one query per
- * window instead of one per render.
+ * "use cache" makes the read prerender-safe: the layout, the metadata
+ * and every page can await it without tripping the Cache Components
+ * wall. The result is cached and tagged — revalidateTag("site-assets")
+ * after a manifest edit.
  */
 
-import { createClient } from "@/utils/supabase/server";
-
-export type SiteAssets = Record<string, string>;
-
-let memo: { at: number; map: SiteAssets } | null = null;
-const TTL = 5 * 60 * 1000;
-
-export async function getSiteAssets(): Promise<SiteAssets> {
-  if (memo && Date.now() - memo.at < TTL) return memo.map;
+export async function getSiteAssets(): Promise<Record<string, string>> {
+  "use cache";
+  const base = (
+    process.env.SUPABASE_URL ??
+    process.env.NEXT_PUBLIC_SUPABASE_URL ??
+    ""
+  ).replace(/\/$/, "");
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.SUPABASE_PUBLISHABLE_KEY ??
+    "";
   try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("site_assets")
-      .select("key, url");
-    if (error || !data) return memo?.map ?? {};
-    const map: SiteAssets = {};
-    for (const row of data) map[row.key] = row.url;
-    memo = { at: Date.now(), map };
+    const resp = await fetch(`${base}/rest/v1/site_assets?select=key,url`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!resp.ok) return {};
+    const rows = (await resp.json()) as { key: string; url: string }[];
+    const map: Record<string, string> = {};
+    for (const row of rows) map[row.key] = row.url;
     return map;
   } catch {
-    return memo?.map ?? {};
+    return {};
   }
 }
 
 /** The URL or a graceful fallback (the app's own copy, if it still exists). */
-export function assetOr(assets: SiteAssets, key: string, fallback: string): string {
+export function assetOr(
+  assets: Record<string, string>,
+  key: string,
+  fallback: string,
+): string {
   return assets[key] ?? fallback;
 }

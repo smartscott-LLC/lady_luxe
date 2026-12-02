@@ -7,8 +7,11 @@ import SiteFooter from "@/components/SiteFooter";
 import LuxeRuntime from "@/components/LuxeRuntime";
 import BackToTop from "@/components/BackToTop";
 import { SOCIAL_URLS } from "@/lib/socials";
+import { getSiteAssets } from "@/lib/assets";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const A = await getSiteAssets();
+  return {
   metadataBase: new URL("https://www.ladyluxeclub.com"),
   title: "Lady Luxe — You deserve to be seen",
   description:
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
     url: "https://www.ladyluxeclub.com",
     images: [
       {
-        url: "/brand/imagery/campaign-chaise.webp",
+        url: A["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp",
         width: 1536,
         height: 864,
         alt: "The Lady Luxe autumn campaign — garnet silk on the chaise",
@@ -35,17 +38,22 @@ export const metadata: Metadata = {
     title: "Lady Luxe — Maison de Couture",
     description:
       "Evening wear in garnet, amaranth and gold — composed, numbered and archived by the house.",
-    images: ["/brand/imagery/campaign-chaise.webp"],
+    images: [A["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp"],
   },
-  icons: {
-    icon: [{ url: "/brand/favicon.ico" }, { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" }],
-    apple: "/brand/apple-touch-icon.png",
-  },
-};
+    icons: {
+      icon: [
+        { url: A["icon-favicon"] ?? "/brand/favicon.ico" },
+        { url: A["icon-favicon-32"] ?? "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      ],
+      apple: A["icon-apple-touch-icon"] ?? "/brand/apple-touch-icon.png",
+    },
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const A = await getSiteAssets();
   return (
     <html lang="en">
       <head>
@@ -60,7 +68,7 @@ export default function RootLayout({
           href="/vendor/@fortawesome/fontawesome-free/css/all.min.css"
         />
         {/* Combined brand + kit stylesheet: neumorphism → brand → theme (bump v on brand edits) */}
-        <link rel="stylesheet" href="/css/luxe-all.css?v=12" />
+        <link rel="stylesheet" href={A["css-luxe-all"] ?? "/css/luxe-all.css"} />
       </head>
       <body>
         {/* Google Tag Manager — no-JS fallback must sit right after <body> */}
@@ -119,8 +127,8 @@ export default function RootLayout({
         <SiteFooter />
         <BackToTop />
         {/* Kit vendor bundle — jQuery → Popper → Bootstrap → Headroom → kit init.
-            The Lady Luxe engine is loaded by <LuxeRuntime /> (single owner). */}
-        <Script src="/js/kit.bundle.js" strategy="afterInteractive" />
+            The Lady Luxe engine is loaded by <LuxeRuntime src={A["js-lady-luxe"] ?? "/js/lady-luxe.js"} /> (single owner). */}
+        <Script src={A["js-kit-bundle"] ?? "/js/kit.bundle.js"} strategy="afterInteractive" />
         {/* Google Tag Manager (GTM-KFQSK3TH) — canonical container loader */}
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KFQSK3TH');`}
@@ -154,7 +162,7 @@ ttq.load('DC2EGKJC77U6OQMIG9SG');
 ttq.page();
 }(window, document, 'ttq');`}
         </Script>
-        <LuxeRuntime />
+        <LuxeRuntime src={A["js-lady-luxe"] ?? "/js/lady-luxe.js"} />
       </body>
     </html>
   );

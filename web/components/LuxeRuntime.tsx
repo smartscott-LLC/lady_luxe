@@ -13,7 +13,7 @@ import { useLuxeBind } from "./useLuxeBind";
  * warnings. The marquee binds itself via <LuxeMarquee /> inside its own
  * boundary instead.
  */
-export default function LuxeRuntime() {
+export default function LuxeRuntime({ src }: { src?: string }) {
   useLuxeBind();
-  return <Script src="/js/lady-luxe.js?v=7" strategy="afterInteractive" />;
+  return <Script src={src ?? "/js/lady-luxe.js?v=7"} strategy="afterInteractive" />;
 }

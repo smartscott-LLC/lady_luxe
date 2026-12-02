@@ -49,19 +49,19 @@ const MAISON = [
   {
     title: "The Ensembles",
     href: "/ensembles",
-    art: "/brand/imagery/corset-line-refined.webp",
+    art: "img-corset-line-refined",
     copy: "Corset, stockings, gloves — composed as one gesture. The house dresses the whole look, so you never have to assemble it.",
   },
   {
     title: "Numbered & Archived",
     href: "/ensembles",
-    art: "/brand/imagery/seal-numbered.webp",
+    art: "img-seal-numbered",
     copy: "Every ensemble is numbered on release and entered in the house record. When the number is gone, it's gone.",
   },
   {
     title: "The Circle",
     href: "/club",
-    art: "/brand/imagery/monogram-gold.webp",
+    art: "img-monogram-gold",
     copy: "Members of the Circle see each release first. Sign-ups are open — membership is free, always.",
   },
 ];
