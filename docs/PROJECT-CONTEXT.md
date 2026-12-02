@@ -437,6 +437,23 @@ Turntable Studio (localhost:3002) ──spawns──▶ generate_turntable.py �
   files were 88-byte corpses from creation — harmless (the cards only
   reference the mp4s), noted for the record.
 
+- 2026-12-02: **The asset manifest infrastructure** — everything the house
+  renders (75 files: the fonts, imagery, videos, icons, css, js) uploaded
+  to the `assets` storage bucket (public, 50MB cap), the CSS's font URLs
+  rewritten to the storage origin, and the `site_assets` manifest table
+  seeded (35 rows: key/kind/url — change the URL, the site serves it, no
+  deploy). `lib/assets.ts` is the server reader (the 5-min module cache).
+  The page cutover (the layout links + the homepage imagery reading the
+  manifest) hit the Cache Components prerender wall (the layout shell and
+  the not-found prerender can't await runtime data) — the shell keeps the
+  static links for now; the cutover resumes with the streaming pattern
+  (Suspense-wrapped manifest consumers) or a static-manifest JSON baked at
+  build. The migration script: scripts/migrate-assets.py (idempotent
+  x-upserts). The repo's Neumorphism era also cleared: src/, site/,
+  gulpfile.js, the root package.json/node_modules (128MB of kit tooling)
+  archived out — the kit's compiled assets (neumorphism.css, kit.bundle.js)
+  stay live in web/public (the pages sit on them).
+
 ## AlterEgo drop-ship & fulfilment (supplier facts, Nov 25)
 
 The full AlterEgo feed + stock file live at alterego-lingerie.com/resource/
