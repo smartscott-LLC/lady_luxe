@@ -421,6 +421,22 @@ Turntable Studio (localhost:3002) ──spawns──▶ generate_turntable.py �
   re-add them. The webp poster attributes were removed from all three
   surfaces; engine cache-bust v7.
 
+- 2026-11-29 (later): **The ensemble crossing, fully untangled.** The
+  Noir & Ivory / Royal Velvet cross ran three layers deep: (1) the front
+  + back IMAGES were uploaded crossed (fixed Nov 28, byte-proven), (2)
+  the turntable POSTERS pointed at each other's files (fixed: own-file
+  + cache-bust), (3) the FILM FILES themselves were crossed
+  (noirivory.mp4 held the burgundy look) AND the DB's film URL fields
+  pointed at each other — the double-cross cancelled out visually until
+  any single fix exposed the next. The cure: the film bytes
+  cross-uploaded so the filenames match the looks, the DB fields
+  restored to namesake, and ?v=2 cache-busts on every URL (the
+  friend's-phone report was the CDN serving the pre-fix pixels under
+  the un-busted URLs). Verified frame-by-frame: noirivory.mp4 = the
+  white/black look, royalvelvet.mp4 = burgundy. The ensemble webm
+  files were 88-byte corpses from creation — harmless (the cards only
+  reference the mp4s), noted for the record.
+
 ## AlterEgo drop-ship & fulfilment (supplier facts, Nov 25)
 
 The full AlterEgo feed + stock file live at alterego-lingerie.com/resource/
