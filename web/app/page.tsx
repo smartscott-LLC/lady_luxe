@@ -10,6 +10,7 @@ import BrandMarquee from "@/components/BrandMarquee";
 import LuxeStreamBind from "@/components/LuxeStreamBind";
 import OpenDrawerButton from "@/components/OpenDrawerButton";
 import { BRAND_ORDER, brandFromSupplierSku, brandSlug } from "@/lib/brand";
+import { getSiteAssets } from "@/lib/assets";
 
 export const metadata = {
   title: "Lady Luxe — Maison de Couture",
@@ -169,13 +170,14 @@ async function getMarqueeProducts() {
 const money = (n: number | null | undefined) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(n) || 0);
 
-export default function Home() {
+export default async function Home() {
+  const assets = await getSiteAssets();
   return (
     <main>
       {/* ===================== HERO ===================== */}
       <section className="ll-hero" aria-label="Lady Luxe — introduction">
         <div className="ll-hero-backdrop">
-          <HeroVideo src="/brand/videos/hero-atelier-b.mp4" />
+          <HeroVideo src={assets["video-hero-atelier-b"] ?? "/brand/videos/hero-atelier-b.mp4"} />
         </div>
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div className="ll-hero-stack">
@@ -222,7 +224,7 @@ export default function Home() {
       {/* ===================== ATELIER INTERLUDE ===================== */}
       <section className="ll-band ll-reveal" aria-label="Inside the atelier">
         <img
-          src="/brand/imagery/campaign-chaise.webp"
+          src={assets["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp"}
           alt="The Lady Luxe autumn campaign — garnet silk on the chaise"
           loading="lazy"
         />
@@ -286,7 +288,7 @@ export default function Home() {
             {MAISON.map((card) => (
               <div className="col-md-4 mb-4 mb-md-0" key={card.title}>
                 <Link href={card.href} className="ll-journal-card d-block">
-                  <img className="ll-discipline-art" src={card.art} alt="" loading="lazy" />
+                  <img className="ll-discipline-art" src={assets[card.art] ?? card.art} alt="" loading="lazy" />
                   <h3 className="ll-felipa h5">{card.title}</h3>
                   <p>{card.copy}</p>
                 </Link>
