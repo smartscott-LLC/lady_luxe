@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { brandFromSupplierSku } from "@/lib/brand";
-import styles from "./products.module.css";
+import styles from "../app/products/products.module.css";
 
 interface Item {
   sku: string;
