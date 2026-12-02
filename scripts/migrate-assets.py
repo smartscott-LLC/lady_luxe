@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""The asset migration: everything the site renders moves to the house's
+Supabase storage bucket (assets/), the CSS's font references rewrite to
+the storage origin, and the manifest seed SQL is generated for the
+site_assets table.
+
+Run:  set -a && source .env && set +a && python3 scripts/migrate-assets.py
+Idempotent: every upload is an x-upsert; the manifest SQL uses ON CONFLICT.
+"""
+import json, os, sys, urllib.request
+
+ENV = {}
+for line in open(".env").read().splitlines():
+    if "=" in line and not line.startswith("#"):
+        k, v = line.split("=", 1)
+        ENV[k] = v.strip().strip('"')
+
+B = ENV["SUPABASE_URL"].rstrip("/")
+KEY = ENV["SUPABASE_SECRET_KEY"]
+PUB = B + "/storage/v1/object/public/assets"
+SRC = "web/public"
+
+CONTENT_TYPES = {
+    ".css": "text/css", ".js": "application/javascript", ".woff2": "font/woff2",
+    ".woff": "font/woff", ".ttf": "font/ttf", ".mp4": "video/mp4",
+    ".webm": "video/webm", ".webp": "image/webp", ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg", ".png": "image/png", ".ico": "image/x-icon",
+    ".svg": "image/svg+xml", ".txt": "text/plain",
+}
+
+# the manifest keys: path → key
+def key_for(rel):
+    rel = rel.replace("\\", "/")
+    if rel.startswith("brand/fonts/"):
+        return "font-" + os.path.basename(rel).replace(".woff2", "").replace(".woff", "").lower().replace("_", "-")
+    if rel.startswith("brand/imagery/"):
+        return "img-" + os.path.basename(rel).rsplit(".", 1)[0].lower().replace("_", "-")
+    if rel.startswith("brand/videos/"):
+        return "video-" + os.path.basename(rel).rsplit(".", 1)[0].lower().replace("_", "-")
+    if rel.startswith("brand/") and ("favicon" in rel or "apple-touch" in rel or "emblem" in rel or "logo" in rel):
+        return "icon-" + os.path.basename(rel).rsplit(".", 1)[0].lower().replace("_", "-").replace("@", "-at-").replace(".", "-")
+    if rel.startswith("css/"):
+        return "css-" + os.path.basename(rel).replace(".css", "")
+    if rel.startswith("js/"):
+        return "js-" + os.path.basename(rel).replace(".js", "")
+    return "asset-" + rel.lower().replace("/", "-").replace("_", "-").replace(".", "-")
+
+KIND = {"fonts": "font", "imagery": "image", "videos": "video", "css": "css", "js": "js"}
+
+def kind_for(rel, key):
+    if key.startswith("font-"): return "font"
+    if key.startswith("video-"): return "video"
+    if key.startswith("icon-") or key.startswith("img-"): return "image"
+    if key.startswith("css-"): return "css"
+    if key.startswith("js-"): return "js"
+    return "asset"
+
+# the walk: brand/ + css/ + js/ under web/public
+targets = []
+for root_dir in ("brand", "css", "js"):
+    base = os.path.join(SRC, root_dir)
+    for dirpath, _, files in os.walk(base):
+        for f in sorted(files):
+            full = os.path.join(dirpath, f)
+            rel = os.path.relpath(full, SRC).replace("\\", "/")
+            targets.append(rel)
+
+print(f"{len(targets)} files to migrate")
+
+manifest = []
+failures = []
+for rel in targets:
+    full = os.path.join(SRC, rel)
+    key = key_for(rel)
+    kind = kind_for(rel, key)
+    storage_path = "assets/" + rel
+    url = f"{PUB}/{rel}"
+    ctype = CONTENT_TYPES.get(os.path.splitext(rel)[1].lower(), "application/octet-stream")
+    try:
+        data = open(full, "rb").read()
+        req = urllib.request.Request(
+            f"{B}/storage/v1/object/assets/{rel}",
+            method="POST",
+            data=data,
+            headers={
+                "Authorization": f"Bearer {KEY}",
+                "Content-Type": ctype,
+                "x-upsert": "true",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=120) as r:
+            if r.status not in (200, 201):
+                failures.append(f"{rel}: upload {r.status}")
+                continue
+        manifest.append((key, kind, rel, url))
+    except Exception as e:
+        failures.append(f"{rel}: {str(e)[:100]}")
+
+print(f"uploaded: {len(manifest)} | failures: {len(failures)}")
+for f in failures:
+    print("  FAIL:", f)
+
+# the CSS rewrite: the font URLs → the storage origin
+css_key, css_rel = "css-luxe-all", "css/luxe-all.css"
+css_url = f"{PUB}/{css_rel}"
+css_full = os.path.join(SRC, css_rel)
+css = open(css_full, "rb").read().decode("utf-8")
+css = css.replace("url('/brand/fonts/", f"url('{PUB}/brand/fonts/")
+css = css.replace('url("/brand/fonts/', f'url("{PUB}/brand/fonts/')
+req = urllib.request.Request(
+    f"{B}/storage/v1/object/assets/{css_rel}",
+    method="POST",
+    data=css.encode("utf-8"),
+    headers={
+        "Authorization": f"Bearer {KEY}",
+        "Content-Type": "text/css",
+        "x-upsert": "true",
+        "Cache-Control": "public, max-age=300",
+    },
+)
+with urllib.request.urlopen(req, timeout=120) as r:
+    print("css rewritten + uploaded:", r.status)
+
+# the manifest seed SQL
+os.makedirs("exports", exist_ok=True)
+sql = ["-- the site_assets seed — generated by scripts/migrate-assets.py\n",
+       "-- the manifest: every asset the house renders, by URL\n",
+       "insert into public.site_assets (key, kind, url) values\n"]
+vals = []
+for key, kind, rel, url in manifest:
+    vals.append(f"('{key}', '{kind}', '{url}')")
+sql.append(",\n".join(vals) + "\non conflict (key) do update set url = excluded.url, kind = excluded.kind;\n")
+open("exports/site-assets-seed.sql", "w").write("".join(sql))
+print("exports/site-assets-seed.sql written:", len(manifest), "rows")

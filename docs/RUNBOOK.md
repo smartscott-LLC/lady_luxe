@@ -79,6 +79,22 @@ the hour; ping IndexNow for the engines.
 - Database changes go through `apply_migration` (they are recorded in the
   project's migration history)
 
+## The fulfilment flow, current
+
+The checkout collects the email and the pieces only — no shipping address
+by design (the concierge collects it personally at this volume):
+
+1. A `paid` order lands → the customer letter + the owner ops note fire
+   (the ops note carries the customer's email)
+2. The owner writes the customer for their shipping address
+3. The AlterEgo order is entered (SKUs from the sheet + the address)
+4. The invoice slip prints for the parcel; the CSV covers the SKUs
+
+**The revisit trigger:** when orders exceed a handful a day, build the
+checkout address collection (the fields → `orders.meta.shipping_address`
+→ the slips and the ops note carry it — the design is sketched in the
+session history, Nov 29). Until then the manual step is the service.
+
 ## The ledger rules
 
 - Test artifacts never sit in the books: dry-run and probe orders are
