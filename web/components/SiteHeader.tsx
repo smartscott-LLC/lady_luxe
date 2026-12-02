@@ -203,7 +203,7 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
       >
         <div className="container">
           <Link className="navbar-brand" href="/">
-            <img className="ll-emblem" src="/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
+            <img className="ll-emblem" src="/assets/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
             <span className="ll-script ll-brand-word">Lady Luxe</span>
           </Link>
           <div
@@ -214,7 +214,7 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
               <div className="row">
                 <div className="col-6 collapse-brand">
                   <Link href="/" className="navbar-brand" onClick={closeMenu}>
-                    <img className="ll-emblem" src="/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
+                    <img className="ll-emblem" src="/assets/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
                     <span className="ll-script">Lady Luxe</span>
                   </Link>
                 </div>
