@@ -42,29 +42,47 @@ export default function BagPage() {
     }
   }, []);
 
-  // when cart hydrates, re-price each line from the database + fetch a hero image
+  // when cart hydrates, re-price each line from the database + fetch a hero image.
+  // Products re-price from retail_price (the number the customer was shown);
+  // ensembles live in the bundles table and keep their bundle price. The
+  // wholesale × markup path only ever applies to rows that lack a retail price.
   useEffect(() => {
     if (!lines || lines.length === 0) return setPriced([]);
     let cancelled = false;
     (async () => {
       const supabase = createClient();
       const skus = lines.map((l) => l.sku);
-      const { data } = await supabase
-        .from("products")
-        .select("sku, wholesale_cost, duty_rate, media, status")
-        .in("sku", skus);
-      const bySku = new Map((data ?? []).map((r: any) => [r.sku, r]));
+      const [{ data: products }, { data: bundles }] = await Promise.all([
+        supabase
+          .from("products")
+          .select("sku, retail_price, wholesale_cost, duty_rate, media, status")
+          .in("sku", skus),
+        supabase
+          .from("bundles")
+          .select("sku, price, media")
+          .in("sku", skus),
+      ]);
+      const bySku = new Map((products ?? []).map((r: any) => [r.sku, r]));
+      const bundleBySku = new Map((bundles ?? []).map((r: any) => [r.sku, r]));
       if (cancelled) return;
       const next = lines.map((l) => {
         const row = bySku.get(l.sku);
-        const wholesale = row ? Number(row.wholesale_cost) : l.price;
-        const media = Array.isArray(row?.media) ? row.media : [];
-        const image = row
-          ? media.find((m: any) => m.type === "image")?.url
-          : l.image;
+        const bundle = bundleBySku.get(l.sku);
+        const media = Array.isArray(row?.media) ? row.media : Array.isArray(bundle?.media) ? bundle.media : [];
+        const image =
+          (media.find((m: any) => m.type === "image")?.url as string) ?? l.image;
+        // the price the customer was shown, re-derived from the catalog:
+        // products → retail_price (wholesale × markup only if retail is unset);
+        // ensembles → the bundle's own price. Never a second markup.
+        const price = row
+          ? Number(row.retail_price) ||
+            Math.round(Number(row.wholesale_cost) * RETAIL_MARKUP * 100) / 100
+          : bundle
+            ? Number(bundle.price)
+            : l.price;
         return {
           ...l,
-          price: Math.round(wholesale * RETAIL_MARKUP * 100) / 100,
+          price,
           image,
           duty_rate: row ? Number(row.duty_rate) : 0.087,
         };
