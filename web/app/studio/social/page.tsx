@@ -112,6 +112,12 @@ export default function SocialStudioPage() {
           <Link href="/studio/social/queue" className={styles.navBtn}>
             The Queue
           </Link>
+          <Link href="/studio/social/forge" className={styles.navBtn}>
+            The Forge
+          </Link>
+          <Link href="/studio/social/console" className={styles.navBtn}>
+            The Console
+          </Link>
         </div>
 
         <h2 className={styles.h2}>The Platforms</h2>
