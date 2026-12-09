@@ -199,6 +199,7 @@ interface PricedLine {
   unit_price: number;
   quantity: number;
   duty_rate: number;
+  pieces?: { sku: string; name: string; size: string; variant: string }[] | null;
 }
 
 Deno.serve(async (req: Request) => {
@@ -272,7 +273,12 @@ Deno.serve(async (req: Request) => {
         );
       }
       if (row && row.status === "live") {
-        const unit = Math.round(Number(row.wholesale_cost) * RETAIL_MARKUP * 100) / 100;
+        const unit = Math.round(
+          Number(
+            row.retail_price ??
+              Number(row.wholesale_cost) * RETAIL_MARKUP,
+          ) * 100,
+        ) / 100;
         priced.push({
           product_id: row.id,
           sku: row.sku,
@@ -283,15 +289,26 @@ Deno.serve(async (req: Request) => {
           duty_rate: Number(row.duty_rate) || 0,
         });
       } else if (bundle) {
+        const pieces = Array.isArray((item as any).pieces)
+          ? (item as any).pieces
+              .filter((p: any) => p && p.sku && p.size && p.variant)
+              .map((p: any) => ({
+                sku: String(p.sku),
+                name: String(p.name ?? ""),
+                size: String(p.size),
+                variant: String(p.variant),
+              }))
+          : null;
         priced.push({
           product_id: null,
           bundle_id: bundle.id,
           sku: bundle.sku,
-          variant: null,
+          variant: pieces?.map((p) => p.size).join(" · ") ?? null,
           name: bundle.name,
           unit_price: Number(bundle.price),
           quantity: qty,
           duty_rate: 0,
+          pieces,
         });
       } else {
         return json(
@@ -374,8 +391,10 @@ Deno.serve(async (req: Request) => {
         lines: priced.map((l) => ({
           sku: l.sku,
           name: l.name,
+          variant: l.variant ?? null,
           unit_price: l.unit_price,
           quantity: l.quantity,
+          pieces: l.pieces ?? null,
         })),
       });
     }

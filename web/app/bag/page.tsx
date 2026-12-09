@@ -84,7 +84,9 @@ export default function BagPage() {
           ...l,
           price,
           image,
-          duty_rate: row ? Number(row.duty_rate) : 0.087,
+          // products carry their catalog duty rate; ensembles (bundles)
+          // are charged no duty at checkout — the bag mirrors that
+          duty_rate: row ? Number(row.duty_rate) : 0,
         };
       });
       setPriced(next);

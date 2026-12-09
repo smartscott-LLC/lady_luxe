@@ -176,10 +176,19 @@ Deno.serve(async function (req: Request) {
       for (const line of o.meta?.priced ?? []) {
         const qty = line.quantity ?? 1;
         if (line.bundle_id) {
-          const orderSkus = pieceOrderSkus.get(line.bundle_id) ?? [];
-          for (const psku of orderSkus) {
-            rows.push(psku + "," + qty);
-            itemCount += qty;
+          const chosen = Array.isArray(line.pieces) ? line.pieces : null;
+          if (chosen && chosen.length > 0) {
+            // the customer sized the set piece by piece — fulfil those
+            for (const p of chosen) {
+              rows.push(p.variant + "," + qty);
+              itemCount += qty;
+            }
+          } else {
+            const orderSkus = pieceOrderSkus.get(line.bundle_id) ?? [];
+            for (const psku of orderSkus) {
+              rows.push(psku + "," + qty);
+              itemCount += qty;
+            }
           }
         } else {
           const orderSku =
