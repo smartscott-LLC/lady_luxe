@@ -5,7 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import styles from "../social.module.css";
 
-const ADMINS = ["ss.helixsphereai@gmail.com"];
+import { isStaff } from "@/lib/staff";
 
 type Msg = { role: "you" | "house"; text: string };
 
@@ -23,7 +23,7 @@ export default function ConsolePage() {
   const [busy, setBusy] = useState(false);
 
   const supabase = createClient();
-  const allowed = email !== null && ADMINS.includes(email.toLowerCase());
+  const allowed = email !== null && isStaff(email);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

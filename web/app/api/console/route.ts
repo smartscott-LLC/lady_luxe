@@ -9,7 +9,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 
-const ADMINS = ["ss.helixsphereai@gmail.com"];
+import { isStaff } from "@/lib/staff";
 
 const FORGE_URL = process.env.FORGE_URL ?? "https://forge.ladyluxeclub.com";
 const CONSOLE_KEY = process.env.CONSOLE_KEY ?? "";
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   const email = data.user?.email?.toLowerCase();
-  if (!email || !ADMINS.includes(email)) {
+  if (!email || !isStaff(email)) {
     return NextResponse.json({ error: "locked" }, { status: 401 });
   }
   if (!CONSOLE_KEY) {

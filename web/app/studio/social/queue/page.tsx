@@ -6,7 +6,7 @@ import { createClient } from "@/utils/supabase/client";
 import { PLATFORM_META } from "@/lib/platforms";
 import styles from "../social.module.css";
 
-const ADMINS = ["ss.helixsphereai@gmail.com"];
+import { isStaff } from "@/lib/staff";
 
 type PostRow = {
   id: string;
@@ -50,7 +50,7 @@ export default function QueuePage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const supabase = createClient();
-  const allowed = email !== null && ADMINS.includes(email.toLowerCase());
+  const allowed = email !== null && isStaff(email);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {

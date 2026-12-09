@@ -6,7 +6,7 @@ import { createClient } from "@/utils/supabase/client";
 import { PLATFORM_IDS, PLATFORM_META, type PlatformId } from "@/lib/platforms";
 import styles from "./social.module.css";
 
-const ADMINS = ["ss.helixsphereai@gmail.com"];
+import { isStaff } from "@/lib/staff";
 
 type Connection = {
   id: string;
@@ -41,7 +41,7 @@ export default function SocialStudioPage() {
   const [posts, setPosts] = useState<PostRow[]>([]);
 
   const supabase = createClient();
-  const allowed = email !== null && ADMINS.includes(email.toLowerCase());
+  const allowed = email !== null && isStaff(email);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {

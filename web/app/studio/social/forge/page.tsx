@@ -5,7 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import styles from "../social.module.css";
 
-const ADMINS = ["ss.helixsphereai@gmail.com"];
+import { isStaff } from "@/lib/staff";
 
 /**
  * The Forge — turn a raw 360° film into a finished ad: house logo,
@@ -24,7 +24,7 @@ export default function ForgePage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const supabase = createClient();
-  const allowed = email !== null && ADMINS.includes(email.toLowerCase());
+  const allowed = email !== null && isStaff(email);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {

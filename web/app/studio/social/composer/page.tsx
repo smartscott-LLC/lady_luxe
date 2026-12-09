@@ -12,7 +12,7 @@ import {
 } from "@/lib/social-assets";
 import styles from "../social.module.css";
 
-const ADMINS = ["ss.helixsphereai@gmail.com"];
+import { isStaff } from "@/lib/staff";
 
 type Picked = { asset: StudioAsset; media: { type: string; url: string; poster?: string; alt?: string }[] };
 
@@ -36,7 +36,7 @@ export default function ComposerPage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const supabase = createClient();
-  const allowed = email !== null && ADMINS.includes(email.toLowerCase());
+  const allowed = email !== null && isStaff(email);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
