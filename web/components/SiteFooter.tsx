@@ -20,7 +20,7 @@ export default function SiteFooter() {
         <div className="row">
           <div className="col-lg-4 mb-5 mb-lg-0">
             <Link href="/" className="ll-footer-brand mb-4">
-              <img className="ll-emblem" src="/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
+              <img className="ll-emblem" src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
               <span className="ll-script ll-brand-word">Lady Luxe</span>
             </Link>
             <p>
