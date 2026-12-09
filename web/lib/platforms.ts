@@ -56,3 +56,48 @@ export function getPlatform(id: PlatformId): PostPlatform | undefined {
 export function connectedPlatforms(): PlatformId[] {
   return [...registry.keys()];
 }
+
+/** The studio's view of each platform — labels, copy limits, asset support. */
+export const PLATFORM_META: Record<
+  PlatformId,
+  { label: string; limit: number; video: boolean; note: string }
+> = {
+  meta_fb: {
+    label: "Facebook Page",
+    limit: 63206,
+    video: true,
+    note: "The page posts — films and stills both ride well",
+  },
+  meta_ig: {
+    label: "Instagram",
+    limit: 2200,
+    video: true,
+    note: "Reels carry the films; feed takes the stills",
+  },
+  meta_threads: {
+    label: "Threads",
+    limit: 500,
+    video: false,
+    note: "Copy-first — stills only, the tightest canvas",
+  },
+  pinterest: {
+    label: "Pinterest",
+    limit: 500,
+    video: true,
+    note: "Pins live for months — the evergreen surface",
+  },
+  linkedin: {
+    label: "LinkedIn",
+    limit: 3000,
+    video: true,
+    note: "The brand story voice — house, not product",
+  },
+  tiktok: {
+    label: "TikTok",
+    limit: 2200,
+    video: true,
+    note: "The films are the content — waiting on API approval",
+  },
+};
+
+export const PLATFORM_IDS = Object.keys(PLATFORM_META) as PlatformId[];
