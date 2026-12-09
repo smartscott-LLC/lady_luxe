@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import ProductGallery from "@/components/ProductGallery";
 import AddToBag from "@/components/AddToBag";
+import EnsembleAddToBag from "@/components/EnsembleAddToBag";
 import styles from "../../product/[slug]/product.module.css";
 
 export const metadata = {
@@ -27,17 +28,27 @@ type Bundle = {
   media: BundleMedia[] | null;
   story: string | null;
   pieces: number;
+  piece_sizes: { sku: string; name: string; sizes: { sku: string; size: string }[] }[];
 };
 
 async function getBundle(sku: string): Promise<Bundle | null> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("bundles")
-    .select("sku, name, price, media, story, bundle_items(count)")
+    .select(
+      "sku, name, price, media, story, bundle_items(count), bundle_items(products(sku, name, sizes))",
+    )
     .eq("sku", decodeURIComponent(sku))
     .eq("live", true)
     .maybeSingle();
   if (!data) return null;
+  // the set's pieces with their real size variants — the bra sizes in
+  // cup-and-band, the brief in Small/Medium; each choice maps to the
+  // AlterEgo variant SKU the fulfilment sheet needs
+  const raw = (data as any).bundle_items ?? [];
+  const pieceList = raw
+    .map((bi: any) => bi.products)
+    .filter((p: any) => p && Array.isArray(p.sizes) && p.sizes.length > 0);
   return {
     sku: data.sku,
     name: data.name,
@@ -45,6 +56,11 @@ async function getBundle(sku: string): Promise<Bundle | null> {
     media: Array.isArray(data.media) ? data.media : [],
     story: data.story,
     pieces: (data as any).bundle_items?.[0]?.count ?? 0,
+    piece_sizes: pieceList.map((p: any) => ({
+      sku: p.sku,
+      name: p.name,
+      sizes: p.sizes,
+    })),
   };
 }
 
@@ -90,14 +106,26 @@ function EnsembleView({ bundle }: { bundle: Bundle }) {
               the set ships as one order in official packaging.
             </p>
             <div className="mt-4">
-              <AddToBag
-                sku={bundle.sku}
-                name={bundle.name}
-                price={bundle.price}
-                image={
-                  (bundle.media ?? []).find((m) => m.type === "image")?.url
-                }
-              />
+              {bundle.piece_sizes.length > 0 ? (
+                <EnsembleAddToBag
+                  sku={bundle.sku}
+                  name={bundle.name}
+                  price={bundle.price}
+                  image={
+                    (bundle.media ?? []).find((m) => m.type === "image")?.url
+                  }
+                  pieces={bundle.piece_sizes}
+                />
+              ) : (
+                <AddToBag
+                  sku={bundle.sku}
+                  name={bundle.name}
+                  price={bundle.price}
+                  image={
+                    (bundle.media ?? []).find((m) => m.type === "image")?.url
+                  }
+                />
+              )}
             </div>
           </div>
         </div>
