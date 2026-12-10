@@ -323,12 +323,18 @@ export default function CheckoutPage() {
         value: data.total,
         items,
       });
-      fbqTrack("Purchase", {
-        value: data.total,
-        currency: "USD",
-        contents: cart.map((l) => fbContent({ id: l.variant ?? l.sku, quantity: l.quantity })),
-        num_items: cart.reduce((s, l) => s + l.quantity, 0),
-      });
+      fbqTrack(
+        "Purchase",
+        {
+          value: data.total,
+          currency: "USD",
+          contents: cart.map((l) => fbContent({ id: l.variant ?? l.sku, quantity: l.quantity })),
+          num_items: cart.reduce((s, l) => s + l.quantity, 0),
+        },
+        // the deduplication id — matches the server-side CAPI event so
+        // Meta counts one sale, not two
+        { eventID: `order-${data.order_id}` },
+      );
     } catch (err) {
       setStatus("ready");
       setError(String(err instanceof Error ? err.message : err));

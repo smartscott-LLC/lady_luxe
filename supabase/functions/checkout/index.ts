@@ -451,6 +451,52 @@ Deno.serve(async (req: Request) => {
       }),
     });
 
+    // 5b. The Conversions API Purchase — the server-side event that tells
+    //     Meta's optimizer what a sale looks like (value, contents, hashed
+    //     email). Fired through the pixel's CAPI gateway, deduplicated
+    //     against the browser pixel by event_id. Best effort: never
+    //     stands between the member and their order.
+    try {
+      const gateway = Deno.env.get("META_CAPI_GATEWAY_URL");
+      const pixelId = Deno.env.get("META_PIXEL_ID");
+      if (gateway && pixelId) {
+        const crypto = await import("node:crypto");
+        const em = crypto
+          .createHash("sha256")
+          .update(email.trim().toLowerCase())
+          .digest("hex");
+        const payload = {
+          data: [
+            {
+              event_name: "Purchase",
+              event_time: Math.floor(Date.now() / 1000),
+              event_id: `order-${order.id}`,
+              action_source: "website",
+              user_data: { em: [em] },
+              custom_data: {
+                currency: CURRENCY,
+                value: Number(total.toFixed(2)),
+                contents: priced.map((l) => ({
+                  id: l.sku,
+                  quantity: l.quantity,
+                  item_price: l.unit_price,
+                })),
+              },
+              event_source_url: "https://www.ladyluxeclub.com/checkout",
+            },
+          ],
+        };
+        await fetch(`${gateway}?pixel_id=${pixelId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(5000),
+        });
+      }
+    } catch (e) {
+      console.log("capi purchase:", String(e).slice(0, 120));
+    }
+
     // 6. The thank-you letter — best effort: a mail outage must never
     //    stand between the member and their confirmation.
     const mail = await sendOrderThankYou({
