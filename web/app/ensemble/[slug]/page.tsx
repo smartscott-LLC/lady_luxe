@@ -35,9 +35,7 @@ async function getBundle(sku: string): Promise<Bundle | null> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("bundles")
-    .select(
-      "sku, name, price, media, story, bundle_items(count), bundle_items(products(sku, name, sizes))",
-    )
+    .select("sku, name, price, media, story, bundle_items(products(sku, name, sizes))")
     .eq("sku", decodeURIComponent(sku))
     .eq("live", true)
     .maybeSingle();
@@ -55,7 +53,7 @@ async function getBundle(sku: string): Promise<Bundle | null> {
     price: Number(data.price),
     media: Array.isArray(data.media) ? data.media : [],
     story: data.story,
-    pieces: (data as any).bundle_items?.[0]?.count ?? 0,
+    pieces: raw.length,
     piece_sizes: pieceList.map((p: any) => ({
       sku: p.sku,
       name: p.name,
