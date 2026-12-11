@@ -125,13 +125,26 @@ export default function SocialStudioPage() {
           {PLATFORM_IDS.map((id) => {
             const c = connFor(id);
             const meta = PLATFORM_META[id];
+            // the Meta family is connected at the engine level — the house
+            // token drives the ads, the pixel and the page access; the
+            // external platforms wait for their developer apps
+            const houseConnected = id === "meta_fb" || id === "meta_ig" || id === "meta_threads";
+            const connected = c || houseConnected;
+            const stateText = c
+              ? "Connected"
+              : houseConnected
+                ? "Connected — the ads engine"
+                : "Ready to connect";
             return (
-              <div key={id} className={`${styles.connCard} ${c ? styles.connCardOn : ""}`}>
+              <div key={id} className={`${styles.connCard} ${connected ? styles.connCardOn : ""}`}>
                 <p className={styles.connName}>{meta.label}</p>
-                <p className={`${styles.connState} ${c ? styles.stateOn : styles.stateOff}`}>
-                  {c ? "Connected" : "Not connected"}
+                <p className={`${styles.connState} ${connected ? styles.stateOn : styles.stateOff}`}>
+                  {stateText}
                 </p>
                 <p className={styles.connNote}>{meta.note}</p>
+                {!connected && (
+                  <p className={styles.connMeta}>the developer app opens the door</p>
+                )}
                 {c?.token_expires_at && (
                   <p className={styles.connMeta}>
                     token renews {new Date(c.token_expires_at).toLocaleDateString()}

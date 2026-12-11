@@ -19,7 +19,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -45,7 +45,7 @@
 }
 
 .sub {
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   font-size: 0.92rem;
   margin-bottom: 2rem;
 }
@@ -84,7 +84,7 @@
 }
 
 .dim {
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   font-size: 0.9rem;
 }
 
@@ -124,18 +124,18 @@
 }
 
 .stateOff {
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
 }
 
 .connNote {
   font-size: 0.78rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   line-height: 1.5;
 }
 
 .connMeta {
   font-size: 0.72rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   font-family: monospace;
 }
 
@@ -164,7 +164,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
 }
 
 /* --- composer --- */
@@ -221,7 +221,7 @@
 
 .pickMeta {
   font-size: 0.7rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   margin-top: 0.25rem;
 }
 
@@ -239,7 +239,7 @@
   border: 1px solid var(--ll-gold-soft);
   padding: 0.3rem;
   font-size: 0.68rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   position: relative;
 }
 
@@ -280,7 +280,7 @@
 
 .counter {
   font-size: 0.75rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   text-align: right;
   margin-top: 0.3rem;
 }
@@ -296,7 +296,7 @@
   margin-top: 0.8rem;
   font-size: 0.85rem;
   line-height: 1.6;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
 }
 
 .lintBad {
@@ -321,7 +321,7 @@
   padding: 0.55rem 1rem;
   border: 1px solid var(--ll-cream-15, rgba(255, 255, 255, 0.15));
   background: transparent;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   font-size: 0.8rem;
   cursor: pointer;
   transition: all 0.15s;
@@ -445,14 +445,14 @@
   font-size: 0.68rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   border: 1px solid var(--ll-cream-15, rgba(255, 255, 255, 0.15));
   padding: 0.15rem 0.5rem;
 }
 
 .qTime {
   font-size: 0.72rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   font-family: monospace;
 }
 
@@ -479,7 +479,7 @@
 
 .qMetrics {
   font-size: 0.75rem;
-  color: var(--ll-cream-45);
+  color: rgba(237, 231, 199, 0.72);
   font-family: monospace;
 }
 
