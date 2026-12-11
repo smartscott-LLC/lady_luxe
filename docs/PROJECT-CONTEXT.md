@@ -512,3 +512,61 @@ AlterEgo ship-to pointed at the owner.
 4. For any Sogni issue, probe first (free): connect → estimate → check job-level
    errors via `list_recent`.
 5. Update this file + CHANGELOG at the end of any material session.
+
+
+---
+
+## The internal toolchain (Dec 2026) — the marketing manager, the console, the walls
+
+**The social studio** (`/studio/social`, live on main, gated by
+`lib/staff.ts` — the staff list is the ONE allowlist file; the old test
+email in per-file ADMINS consts locked the owner out once, never again):
+- Hub (platform cards, queue counters) · Composer (live catalog +
+  policy-safe lint) · Queue (the approval gate) · Forge (treatment form)
+- Creative Studio (the AtelierOS merge): angle-driven copy, the luxury
+  canvas renderer (9:16/1:1/4:5), caption editions (FR/ES/IT/DE),
+  staging to the queue as drafts — visuals upload to the assets bucket
+- Console (`/studio/social/console` + `/api/console`): the chat door to
+  the house agent. Env: `CONSOLE_KEY` + `FORGE_URL` on Vercel.
+
+**The console chain** (smartserver, all systemd): the OpenCode server
+(4096, house context, the default model openrouter/qwen4-35b-a3b) →
+the gate proxy (4097, `x-console-key` vs `/etc/console/env`, injects
+Basic auth from the same file — the server password self-rotates on
+start and the unit re-extracts it) → the cloudflared tunnel
+(`forge.ladyluxeclub.com`). Renewal-free by design; the ad-set level
+changes need the Ads Manager or the agent.
+
+**The Meta stack**: the app 1169176958948645 ("Lady Luxe Advertisement
+Engine", published, privacy policy = /privacy), the business 2370841283678345
+(Lady Luxe Atelier), the ad account **Lady Luxe — Main 2617995648613403**
+(business-owned; the personal 979992144832367 is dormant), the pixel
+**ladyluxe 2270741986825617** (shared to the ad account — asset-sharing
+API), the page 1474598062402074, and the Conversions API system user
+61596913775170 (assigned Manage campaigns). The Meta token: the
+**59-day user token** (Explorer-minted, exchanged, renewed monthly by
+the timer `meta-refresh.timer` → `/opt/console/refresh-meta-token.mjs`;
+the app secret lives in /etc/console/env). The **system-user token** is
+parked: Meta's mint errors (the SMS wall / the deleted phone numbers) —
+two system users exist ready ("Lady Luxe Console" employee +
+"Lady Luxe Admin" admin, both app-installed) — when the account's
+verified contact works, the never-expiring token is one API call:
+`POST /{su-id}/access_tokens` with business_app + appsecret_proof.
+
+**The campaign (LIVE $20/day cap)**: "Lady Luxe — Ensemble Films"
+52640721614192 — OUTCOME_SALES; ad set 52640975021192 —
+OFFSITE_CONVERSIONS optimizing INITIATED_CHECKOUT on the pixel, women
+18–65, US+CA+18 EU countries, income/interest suggestions under
+Advantage+ (the owner re-set the audience twice; the learning clock
+restarted Dec 9). Four ads: the owner's own commercials —
+comm2 9:16 + 4:5 (1080p, 15.1s), the monochrome (1024², 20.4s), the
+Savannah 4:5 19.6s (the owner's voice — the unreproducible asset).
+Targeting edits restart the 3-day learning clock; judge from Sat.
+
+**TheAds CLI** (`pip install meta-ads`) is installed for the dataset
+ops the MCP lacks (the pixel was shared via the raw
+`POST /{pixel}/shared_accounts` call — worked first try). The bag,
+checkout and export now agree: products price from `retail_price`
+(never wholesale × markup twice), ensembles from the bundle price with
+per-piece sizes riding to the fulfilment sheet, and ensembles bill no
+duty (the bag mirrors the checkout exactly).

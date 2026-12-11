@@ -3,6 +3,88 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com); dates in UTC-6.
 
+## [2026-12-10] — the house goes live: the studio, the console, the campaign
+
+### Infrastructure
+- **The console chain is live**: `forge.ladyluxeclub.com` → the gate proxy
+  (house key + self-healing Basic-auth token rotation) → the OpenCode server
+  on smartserver (systemd, the house context loaded). The dashboard's
+  Console page talks to the agent through it.
+- **The Meta connection is durable**: the Explorer token exchanged for a
+  59-day long-lived token, wired into the ads MCP and the console env;
+  a monthly timer re-exchanges it silently (first run Jan 1). The
+  system-user token is parked — Meta's mint and SMS gates block it until
+  the account's verified contact situation settles (two system users
+  created and waiting: Lady Luxe Console + Lady Luxe Admin).
+- **A business-owned ad account exists**: "Lady Luxe — Main"
+  (2617995648613403), created in Business Manager, owned by Lady Luxe
+  Atelier, with the Conversions API system user assigned (Manage
+  campaigns) and the ladyluxe pixel shared to it. The personal ad
+  account (979992144832367) is dormant — the old Traffic campaign was
+  deleted, the account costs nothing.
+
+### Added
+- **The social studio went live on main**: the hub, the Composer, the
+  Queue, the Forge, the Console, and the Creative Studio (the
+  AtelierOS merge — the angle-driven copy engine, the luxury canvas
+  renderer at 9:16/1:1/4:5, the international caption editions, the
+  policy-safe voice on every generated word, staging to the queue as
+  drafts). All rooms gated through `lib/staff.ts` — the allowlist was
+  the old test email; the real account (s.slater@smartscott.com) was
+  locked out until the list moved to one shared file.
+- **Vercel env vars** (CONSOLE_KEY, FORGE_URL) — added via the authed
+  CLI and deployed; the console route answers 401 to strangers and
+  proxies the agent to the owner.
+
+### Fixed
+- **The bag was double-marking-up ensembles 2.4×** — the bag re-priced
+  every line as wholesale × 2.4 via the products table; ensembles live
+  in bundles, the lookup missed, and the fallback treated their retail
+  price as wholesale. The Garnet showed $301.20 instead of $125.50.
+  Lines now re-price from retail_price (products) and the bundle price
+  (ensembles) — and the bag's duty line mirrors the checkout exactly
+  (ensembles bill no duty).
+- **The checkout priced products the same way** — retail_price is now
+  authoritative there too ($49.08 for the YesX set, not $65.45).
+- **The ensemble pages 404'd** — the size-picker change embedded
+  bundle_items twice in one PostgREST query; one merged embed fixed it.
+- **The header/footer emblem 404'd** — the components pointed at
+  `/assets/brand/...` (a phantom path); they now render from the
+  site_assets manifest's bucket URL.
+- **`/sitemap` 404'd** — redirects to `/sitemap.xml`.
+- **The atelier domains consolidate onto the primary** —
+  ladyluxeatelier.com/.online 301 into www.ladyluxeclub.com (brand
+  protection without duplicate-content penalties).
+
+### Added (store)
+- **Per-piece size selection for ensembles** — a set is worn one body at
+  a time: the bra sizes in cup-and-band, the brief in Small/Medium; the
+  picker maps every choice to the real AlterEgo variant SKU and the
+  sizes ride the cart line into the bag, the checkout and the
+  fulfilment sheet. `studio-export` honours the chosen sizes (the
+  all-sizes expansion is the legacy fallback).
+- **The Purchase event, both sides, deduplicated** — the checkout
+  function fires the Conversions API Purchase through the pixel's
+  gateway (value, contents, hashed email, event_id order-<id>) the
+  moment Square confirms; the thank-you state fires the browser pixel
+  with the same id. Meta counts one sale.
+- **The pixel is bound to the ad account** — the ladyluxe dataset
+  (2270741986825617) shared to Lady Luxe — Main via the asset-sharing
+  API; it has been firing browser + CAPI events since Dec 2.
+
+### Campaign
+- **LIVE at $20.00/day on the business account** — objective
+  OUTCOME_SALES, ad set optimizing INITIATE_CHECKOUT on the pixel,
+  four house commercials (the owner's own edits: the 9:16 and 4:5
+  house spots, the monochrome, and the Savannah — the owner's voice on
+  the soundtrack), delivering to Women 18–65 in the US, Canada and
+  Europe (18 EU countries). The targeting was re-set twice by the
+  owner; the learning clock restarted Dec 9.
+- Cloudflare **Bot Fight Mode** enabled — verified bot traffic
+  (Google, Meta) passes; the first crawl probe got 429'd as designed.
+
+---
+
 ## [2026-11-29] — the money path closed, the motion rule final
 
 ### Fixed
