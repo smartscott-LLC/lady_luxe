@@ -83,12 +83,14 @@ export default function CheckoutPage() {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
   const [pricing, setPricing] = useState<{
     subtotal: number;
     discount: number;
     shipping: number;
     duty: number;
     total: number;
+    honored_code?: string | null;
   } | null>(null);
   const [status, setStatus] = useState<
     "idle" | "card-loading" | "ready" | "submitting" | "paid" | "error"
@@ -219,6 +221,7 @@ export default function CheckoutPage() {
             },
             body: JSON.stringify({
               email,
+              code: code || undefined,
               dry_run: true,
               items: cart.map((l) => ({
                 sku: l.sku,
@@ -279,6 +282,7 @@ export default function CheckoutPage() {
           },
           body: JSON.stringify({
             email,
+            code: code || undefined,
             paymentToken: tokenize.token,
             shippingAddress: {
               name: addr.name.trim(),
@@ -438,6 +442,31 @@ export default function CheckoutPage() {
                   order — <Link href="/club">join free</Link>.
                 </p>
               )}
+              <p className={styles.fine}>
+                <span
+                  style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
+                >
+                  <span>House courtesy code</span>
+                  <input
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.toUpperCase())}
+                    placeholder="SEEN10"
+                    style={{
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid rgba(245,240,230,0.25)",
+                      color: "var(--ll-cream, #F5F0E6)",
+                      padding: "0.3rem 0.6rem",
+                      fontSize: "0.85rem",
+                      width: "7.5rem",
+                    }}
+                  />
+                  {pricing?.honored_code === "SEEN10" && (
+                    <span style={{ color: "var(--ll-gold, #D4AF37)" }}>
+                      honored — thank you
+                    </span>
+                  )}
+                </span>
+              </p>
 
               <div className={styles.arrives}>
                 <img

@@ -209,6 +209,7 @@ Deno.serve(async (req: Request) => {
   try {
     const body = await req.json();
     const email: string | undefined = body?.email;
+    const courtesyCode: string | undefined = (body?.code ?? "").trim().toUpperCase() || undefined;
     const items: CartItem[] = Array.isArray(body?.items) ? body.items : [];
     const paymentToken: string | undefined = body?.paymentToken;
     const dryRun: boolean = body?.dry_run === true;
@@ -329,7 +330,20 @@ Deno.serve(async (req: Request) => {
     ) / 100;
     const shipping =
       subtotal >= FREE_SHIPPING_OVER_USD ? 0 : FLAT_SHIPPING_USD;
-    const discount = 0;
+    let discount = 0;
+    let honoredCode: string | null = null;
+    if (courtesyCode) {
+      const codeResp = await fetch(
+        `${env}/rest/v1/discount_codes?code=eq.${encodeURIComponent(courtesyCode)}&active=eq.true&select=*`,
+        { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+      );
+      const codes = await codeResp.json();
+      const row = (codes ?? [])[0];
+      if (row && (row.max_uses === null || row.used_count < row.max_uses)) {
+        discount = Math.round(subtotal * (Number(row.value) / 100) * 100) / 100;
+        honoredCode = row.code;
+      }
+    }
     const total =
       Math.round((subtotal - discount + duty + shipping) * 100) / 100;
 
@@ -382,6 +396,7 @@ Deno.serve(async (req: Request) => {
       return json({
         mode: "dry_run",
         order_id: order.id,
+        honored_code: honoredCode,
         subtotal,
         discount,
         shipping,
@@ -432,6 +447,23 @@ Deno.serve(async (req: Request) => {
         { error: "square payment rejected", detail: pay?.errors ?? pay },
         402,
       );
+    }
+
+    // 4b. burn the courtesy code on the completed sale — once
+    if (honoredCode) {
+      await fetch(`${env}/rest/v1/discount_codes?code=eq.${encodeURIComponent(honoredCode)}`, {
+        method: "PATCH",
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          used_count: 1,
+          used_by: email,
+          used_at: new Date().toISOString(),
+        }),
+      });
     }
 
     // 5. Confirm the order.
@@ -514,6 +546,7 @@ Deno.serve(async (req: Request) => {
     return json({
       mode: "paid",
       order_id: order.id,
+      honored_code: honoredCode,
       square_payment_id: pay?.payment?.id,
       receipt_url: pay?.payment?.receipt_url,
       subtotal,
