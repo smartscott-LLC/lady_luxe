@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/client";
-import { ttTrack } from "@/lib/tiktok";
+import { useCallback, useEffect, useState } from "react";
 import { gaEvent } from "@/lib/ga";
 import { fbqTrack } from "@/lib/meta";
+import { ttTrack } from "@/lib/tiktok";
+import { createClient } from "@/utils/supabase/client";
 import styles from "./club.module.css";
 
 type Member = {
@@ -53,6 +53,21 @@ export default function ClubPage() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // consent sync — one intent, both surfaces; the endpoint verifies the
+  // session token names the address, so consent belongs to its owner only
+  const syncConsent = useCallback(
+    (email: string, consent: boolean) =>
+      fetch("/api/mail/consent", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.access_token ?? ""}`,
+        },
+        body: JSON.stringify({ email, consent }),
+      }),
+    [session],
+  );
+
   useEffect(() => {
     if (!session) return;
     (async () => {
@@ -65,20 +80,16 @@ export default function ClubPage() {
       if (m.data) setMember(m.data);
       else
         setMember({
-          display_name:
-            session.user.user_metadata?.display_name ?? email.split("@")[0],
+          display_name: session.user.user_metadata?.display_name ?? email.split("@")[0],
           email,
           tier: "member",
-          marketing_consent:
-            session.user.user_metadata?.marketing_consent === true,
+          marketing_consent: session.user.user_metadata?.marketing_consent === true,
         });
       const loadedMember = (m.data ?? {
-        display_name:
-          session.user.user_metadata?.display_name ?? email.split("@")[0],
+        display_name: session.user.user_metadata?.display_name ?? email.split("@")[0],
         email,
         tier: "member",
-        marketing_consent:
-          session.user.user_metadata?.marketing_consent === true,
+        marketing_consent: session.user.user_metadata?.marketing_consent === true,
       }) as Member;
       const o = await supabase
         .from("orders")
@@ -95,7 +106,7 @@ export default function ClubPage() {
         syncConsent(email, true).catch(() => {});
       }
     })();
-  }, [session]);
+  }, [session, syncConsent]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,9 +127,7 @@ export default function ClubPage() {
       setBusy(false);
       if (error) return setErr(error.message);
       if (!data.session) {
-        setMsg(
-          "Welcome to the Club — check your email to confirm the address, then log in."
-        );
+        setMsg("Welcome to the Club — check your email to confirm the address, then log in.");
       }
       // the welcome letter — fire-and-forget; the route only sends when
       // the handle_new_member trigger has made the member row
@@ -150,18 +159,6 @@ export default function ClubPage() {
     await supabase.auth.signOut();
   };
 
-  // consent sync — one intent, both surfaces; the endpoint verifies the
-  // session token names the address, so consent belongs to its owner only
-  const syncConsent = (email: string, consent: boolean) =>
-    fetch("/api/mail/consent", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session?.access_token ?? ""}`,
-      },
-      body: JSON.stringify({ email, consent }),
-    });
-
   const toggleConsent = async () => {
     if (!member || !session) return;
     const next = !member.marketing_consent;
@@ -177,10 +174,7 @@ export default function ClubPage() {
   // the email-verified completion: the confirm link lands back here with
   // ?verified=1 — fire the completion event once
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.location.search.includes("verified=1")
-    ) {
+    if (typeof window !== "undefined" && window.location.search.includes("verified=1")) {
       fbqTrack("CompleteRegistration", {
         content_name: "club_signup",
         status: true,
@@ -200,7 +194,7 @@ export default function ClubPage() {
   }
 
   // ===== MEMBER DASHBOARD =====
-  if (session && session.user) {
+  if (session?.user) {
     const email = session.user.email ?? "";
     return (
       <main className={styles.page}>
@@ -210,11 +204,7 @@ export default function ClubPage() {
           </Link>
           <div className={styles.bannerWrap}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className={styles.banner}
-              src="/brand/imagery/loungewear-header.webp"
-              alt=""
-            />
+            <img className={styles.banner} src="/brand/imagery/loungewear-header.webp" alt="" />
           </div>
           <img
             className={styles.crest}
@@ -287,11 +277,7 @@ export default function ClubPage() {
         </Link>
         <div className={styles.bannerWrap}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className={styles.banner}
-            src="/brand/imagery/loungewear-header.webp"
-            alt=""
-          />
+          <img className={styles.banner} src="/brand/imagery/loungewear-header.webp" alt="" />
         </div>
         <img
           className={styles.crest}
@@ -299,12 +285,9 @@ export default function ClubPage() {
           alt="Private Atelier — Lady Luxe, new collection preview"
         />
         <p className={styles.eyebrow}>The LL Club</p>
-        <h1 className={styles.title}>
-          {mode === "signup" ? "Join the Club" : "Welcome back"}
-        </h1>
+        <h1 className={styles.title}>{mode === "signup" ? "Join the Club" : "Welcome back"}</h1>
         <p className={styles.sub}>
-          Free to join · basic info · optional consent for our letters · no card
-          on file, ever.
+          Free to join · basic info · optional consent for our letters · no card on file, ever.
         </p>
 
         <div className={styles.card}>
@@ -371,8 +354,8 @@ export default function ClubPage() {
                   onChange={(e) => setForm({ ...form, consent: e.target.checked })}
                 />
                 <span>
-                  Send me promotional emails (optional) — the Private List
-                  letters, new pieces and member pricing.
+                  Send me promotional emails (optional) — the Private List letters, new pieces and
+                  member pricing.
                 </span>
               </label>
             )}
@@ -381,11 +364,7 @@ export default function ClubPage() {
             {msg && <p className={styles.success}>{msg}</p>}
 
             <button className={styles.cta} disabled={busy}>
-              {busy
-                ? "One moment…"
-                : mode === "signup"
-                  ? "Join the Club — free"
-                  : "Log in"}
+              {busy ? "One moment…" : mode === "signup" ? "Join the Club — free" : "Log in"}
             </button>
           </form>
         </div>
@@ -393,5 +372,3 @@ export default function ClubPage() {
     </main>
   );
 }
-
-

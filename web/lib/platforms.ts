@@ -6,12 +6,7 @@
  */
 
 export type PlatformId =
-  | "meta_fb"
-  | "meta_ig"
-  | "meta_threads"
-  | "pinterest"
-  | "linkedin"
-  | "tiktok";
+  "meta_fb" | "meta_ig" | "meta_threads" | "pinterest" | "linkedin" | "tiktok";
 
 export interface SocialPost {
   platform: PlatformId;

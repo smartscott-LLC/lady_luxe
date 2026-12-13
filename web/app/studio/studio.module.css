@@ -52,7 +52,9 @@
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .cta:hover:enabled {
@@ -137,7 +139,9 @@
   border: 1px solid var(--ll-gold-25);
   border-radius: 8px;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .ghost:hover {

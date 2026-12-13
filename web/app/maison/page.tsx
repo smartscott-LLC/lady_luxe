@@ -39,8 +39,18 @@ export default function MaisonPage() {
           <h1 className="ll-script" style={{ fontSize: "clamp(2.4rem, 5.5vw, 3.8rem)" }}>
             The Maison
           </h1>
-          <div className="ll-divider"><span /></div>
-          <p className="ll-felipa" style={{ fontSize: "1.25rem", color: "var(--ll-gold-soft)", maxWidth: "46rem", margin: "0 auto" }}>
+          <div className="ll-divider">
+            <span />
+          </div>
+          <p
+            className="ll-felipa"
+            style={{
+              fontSize: "1.25rem",
+              color: "var(--ll-gold-soft)",
+              maxWidth: "46rem",
+              margin: "0 auto",
+            }}
+          >
             {MOTTO}
           </p>
         </div>
@@ -83,11 +93,10 @@ export default function MaisonPage() {
               Cut, wrapped &amp; sealed
             </h2>
             <p className="lead" style={{ color: "var(--ll-cream-70)" }}>
-              Our signature gift presentation — grosgrain ribbon, the house
-              seal, tissue monogrammed in gold — is being prepared for the
-              house, and will be offered as an addition to any order. Until
-              then, every piece travels in its maker&rsquo;s own packaging,
-              dressed just as carefully.
+              Our signature gift presentation — grosgrain ribbon, the house seal, tissue monogrammed
+              in gold — is being prepared for the house, and will be offered as an addition to any
+              order. Until then, every piece travels in its maker&rsquo;s own packaging, dressed
+              just as carefully.
             </p>
           </div>
         </div>
@@ -121,9 +130,17 @@ export default function MaisonPage() {
               />
               <div>
                 <p className="ll-eyebrow mb-1">Correspondence</p>
-                <p className="ll-felipa" style={{ color: "var(--ll-cream-70)", fontSize: "1.02rem", lineHeight: 1.7, marginBottom: "1rem" }}>
-                  Every reply is written by a person, on the house letterhead —
-                  sealed, and sent within two working days.
+                <p
+                  className="ll-felipa"
+                  style={{
+                    color: "var(--ll-cream-70)",
+                    fontSize: "1.02rem",
+                    lineHeight: 1.7,
+                    marginBottom: "1rem",
+                  }}
+                >
+                  Every reply is written by a person, on the house letterhead — sealed, and sent
+                  within two working days.
                 </p>
                 <a
                   href="https://formserver.ladyluxeclub.com/forms/lady_luxe"

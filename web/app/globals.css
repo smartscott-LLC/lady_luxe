@@ -14,26 +14,34 @@ body {
   padding-top: 7.5rem;
   padding-bottom: 4.5rem;
 }
-.ll-hero .ll-display { font-size: clamp(3.4rem, 9vw, 7rem); }
-.ll-hero .ll-sub { font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
-.ll-hero .lead { max-width: 34rem; }
-#maison .ll-journal-card h3 { margin-bottom: .6rem; }
+.ll-hero .ll-display {
+  font-size: clamp(3.4rem, 9vw, 7rem);
+}
+.ll-hero .ll-sub {
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+}
+.ll-hero .lead {
+  max-width: 34rem;
+}
+#maison .ll-journal-card h3 {
+  margin-bottom: 0.6rem;
+}
 .ll-footer-bottom {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem 2rem;
+  gap: 0.75rem 2rem;
   justify-content: space-between;
   align-items: center;
-  color: rgba(237, 231, 199, .68);
-  font-size: .8rem;
+  color: rgba(237, 231, 199, 0.68);
+  font-size: 0.8rem;
 }
 
 .ll-footer-bottom a {
-  color: var(--ll-gold-soft, #E8C558);
+  color: var(--ll-gold-soft, #e8c558);
   text-decoration: none;
 }
 
 .ll-footer-bottom a:hover {
-  color: var(--ll-gold, #D4AF37);
+  color: var(--ll-gold, #d4af37);
   text-decoration: underline;
 }

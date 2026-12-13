@@ -98,9 +98,7 @@ export default function TurntablePlayer({
             <button
               key={pose.angle}
               type="button"
-              className={
-                activePose === pose.angle ? styles.poseActive : styles.pose
-              }
+              className={activePose === pose.angle ? styles.poseActive : styles.pose}
               onClick={() => snapToPose(pose)}
               title={pose.label ? `${pose.label} — ${pose.time_s.toFixed(1)}s` : undefined}
             >

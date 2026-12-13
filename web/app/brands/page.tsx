@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import {
+  BRAND_ORDER,
+  brandFromSupplierSku,
+  brandSkuLookup,
+  brandSlug,
+  IRALL_EROTIC_SKUS,
+} from "@/lib/brand";
 import { createClient } from "@/utils/supabase/server";
-import { BRAND_ORDER, brandFromSupplierSku, brandSlug, brandSkuLookup, IRALL_EROTIC_SKUS } from "@/lib/brand";
 import styles from "./brands.module.css";
 
 /** Counts live products per brand, straight from the database. */
 async function BrandIndex() {
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("products")
-    .select("supplier_sku")
-    .eq("status", "live");
+  const { data } = await supabase.from("products").select("supplier_sku").eq("status", "live");
 
   const counts = new Map<string, number>();
   for (const r of data ?? []) {
@@ -23,11 +26,7 @@ async function BrandIndex() {
   return (
     <div className={styles.grid}>
       {brands.map((brand) => (
-        <Link
-          key={brand}
-          href={`/brands?b=${brandSlug(brand)}`}
-          className={styles.card}
-        >
+        <Link key={brand} href={`/brands?b=${brandSlug(brand)}`} className={styles.card}>
           <span className={styles.brandName}>{brand}</span>
           <span className={styles.count}>
             {counts.get(brand)} piece{counts.get(brand) === 1 ? "" : "s"}
@@ -67,8 +66,8 @@ async function BrandProducts({ brand }: { brand: string }) {
   if (products.length === 0) {
     return (
       <p className={styles.empty}>
-        The {brand} floor is being dressed — the Circle hears first when it
-        opens. <Link href="/club">Join the Club</Link> to hear the moment it does.
+        The {brand} floor is being dressed — the Circle hears first when it opens.{" "}
+        <Link href="/club">Join the Club</Link> to hear the moment it does.
       </p>
     );
   }
@@ -106,9 +105,7 @@ export default async function BrandsPage({
       <div className={styles.inner}>
         <p className={styles.eyebrow}>The Houses We Carry</p>
         <h1 className={styles.title}>Brands</h1>
-        <p className={styles.sub}>
-          Each house is chosen for the way it drapes the midnight hours.
-        </p>
+        <p className={styles.sub}>Each house is chosen for the way it drapes the midnight hours.</p>
         <Suspense fallback={<p className={styles.empty}>Opening the collection…</p>}>
           <BrandsInner searchParams={searchParams} />
         </Suspense>
@@ -117,16 +114,10 @@ export default async function BrandsPage({
   );
 }
 
-async function BrandsInner({
-  searchParams,
-}: {
-  searchParams: Promise<{ b?: string }>;
-}) {
+async function BrandsInner({ searchParams }: { searchParams: Promise<{ b?: string }> }) {
   const { b } = await searchParams;
   if (!b) return <BrandIndex />;
-  const brand = BRAND_ORDER.find(
-    (label) => brandSlug(label) === b.toLowerCase(),
-  );
+  const brand = BRAND_ORDER.find((label) => brandSlug(label) === b.toLowerCase());
   if (!brand) return <BrandIndex />;
   return (
     <>

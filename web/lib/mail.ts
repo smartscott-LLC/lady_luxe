@@ -77,11 +77,7 @@ async function sendMail(opts: {
 
 /* ------------------------------------------------------------------ shell */
 
-function shell(
-  preheader: string,
-  contentHtml: string,
-  footerHtml: string,
-): string {
+function shell(preheader: string, contentHtml: string, footerHtml: string): string {
   return `<!doctype html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -169,7 +165,9 @@ export function orderHtml(o: OrderEmailData): string {
       (it) => `<tr>
   <td style="padding:10px 0;border-bottom:1px solid ${HAIRLINE};font-size:14px;">
     ${escapeHtml(it.name)}${
-      it.variant ? `<br><span style="color:${CREAM_DIM};font-size:12px;">Size ${escapeHtml(it.variant)}</span>` : ""
+      it.variant
+        ? `<br><span style="color:${CREAM_DIM};font-size:12px;">Size ${escapeHtml(it.variant)}</span>`
+        : ""
     }
   </td>
   <td align="center" style="padding:10px 0;border-bottom:1px solid ${HAIRLINE};font-size:14px;color:${CREAM_DIM};">×${it.quantity}</td>

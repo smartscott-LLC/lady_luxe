@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendNewsletterConfirm } from "@/lib/mail";
-import { serviceReady, serviceSelect, servicePatch } from "@/lib/service-db";
+import { servicePatch, serviceReady, serviceSelect } from "@/lib/service-db";
 
 /**
  * The Private List confirmation.
@@ -24,17 +24,14 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "invalid body" }, { status: 400 });
   }
-  if (!email || !email.includes("@")) {
+  if (!email?.includes("@")) {
     return NextResponse.json({ error: "email required" }, { status: 400 });
   }
 
   const subs = await serviceSelect<{
     token: string;
     unsubscribed_at: string | null;
-  }>(
-    "subscribers",
-    `select=token,unsubscribed_at&email=eq.${encodeURIComponent(email)}&limit=1`,
-  );
+  }>("subscribers", `select=token,unsubscribed_at&email=eq.${encodeURIComponent(email)}&limit=1`);
   const sub = subs?.[0];
   if (!sub) {
     return NextResponse.json({ ok: true, sent: false, note: "not on the list" });
@@ -46,11 +43,9 @@ export async function POST(request: Request) {
   const result = await sendNewsletterConfirm(email, sub.token);
 
   // the confirmation email doubles as the row's engagement mark
-  await servicePatch(
-    "subscribers",
-    `email=eq.${encodeURIComponent(email)}`,
-    { confirmed_at: new Date().toISOString() },
-  );
+  await servicePatch("subscribers", `email=eq.${encodeURIComponent(email)}`, {
+    confirmed_at: new Date().toISOString(),
+  });
 
   return NextResponse.json({ ok: true, sent: result.ok, error: result.error ?? null });
 }

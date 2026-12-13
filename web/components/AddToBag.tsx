@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ttTrack } from "@/lib/tiktok";
+import { useEffect, useState } from "react";
 import { gaEvent, gaItem } from "@/lib/ga";
-import { fbqTrack, fbContent } from "@/lib/meta";
+import { fbqTrack } from "@/lib/meta";
+import { ttTrack } from "@/lib/tiktok";
 
 const CART_KEY = "lady-luxe-cart";
 
@@ -61,9 +61,7 @@ export default function AddToBag({
         price: number;
         quantity: number;
       }[] = raw ? JSON.parse(raw) : [];
-      const existing = cart.find(
-        (l) => l.sku === sku && l.variant === (chosen?.sku ?? ""),
-      );
+      const existing = cart.find((l) => l.sku === sku && l.variant === (chosen?.sku ?? ""));
       if (existing) existing.quantity += 1;
       else
         cart.push({
@@ -134,12 +132,7 @@ export default function AddToBag({
           ))}
         </select>
       )}
-      <button
-        className="add-to-bag"
-        type="button"
-        onClick={add}
-        disabled={needsSize && !chosen}
-      >
+      <button className="add-to-bag" type="button" onClick={add} disabled={needsSize && !chosen}>
         {needsSize && !chosen ? "Choose a size" : "Add to bag"}
       </button>
     </div>

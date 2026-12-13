@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/client";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PLATFORM_META } from "@/lib/platforms";
-import styles from "../social.module.css";
-
 import { isStaff } from "@/lib/staff";
+import { createClient } from "@/utils/supabase/client";
+import styles from "../social.module.css";
 
 type PostRow = {
   id: string;
@@ -93,7 +92,7 @@ export default function QueuePage() {
         .from("social_posts")
         .update({ status, ...extra })
         .eq("id", id);
-      if (error) setMsg("Update failed: " + error.message);
+      if (error) setMsg(`Update failed: ${error.message}`);
       else await load();
     },
     [supabase, load],
@@ -102,7 +101,7 @@ export default function QueuePage() {
   const remove = useCallback(
     async (id: string) => {
       const { error } = await supabase.from("social_posts").delete().eq("id", id);
-      if (error) setMsg("Delete failed: " + error.message);
+      if (error) setMsg(`Delete failed: ${error.message}`);
       else await load();
     },
     [supabase, load],
@@ -210,9 +209,7 @@ export default function QueuePage() {
                           className={styles.schedInput}
                           type="datetime-local"
                           value={schedFor[p.id] ?? ""}
-                          onChange={(e) =>
-                            setSchedFor((s) => ({ ...s, [p.id]: e.target.value }))
-                          }
+                          onChange={(e) => setSchedFor((s) => ({ ...s, [p.id]: e.target.value }))}
                         />
                         <button
                           className={styles.ghost}
@@ -239,7 +236,10 @@ export default function QueuePage() {
                       </button>
                     )}
                     {p.status === "failed" && (
-                      <button className={styles.ghost} onClick={() => setStatus(p.id, "draft", { error_message: null })}>
+                      <button
+                        className={styles.ghost}
+                        onClick={() => setStatus(p.id, "draft", { error_message: null })}
+                      >
                         Back to draft
                       </button>
                     )}

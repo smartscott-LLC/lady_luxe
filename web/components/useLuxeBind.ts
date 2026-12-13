@@ -37,5 +37,5 @@ export function useLuxeBind(opts?: { arm?: boolean }) {
       if (bind()) clearInterval(timer);
     }, 100);
     return () => clearInterval(timer);
-  }, []);
+  }, [opts?.arm]);
 }

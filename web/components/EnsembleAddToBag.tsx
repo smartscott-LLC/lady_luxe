@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { gaEvent } from "@/lib/ga";
+import { fbqTrack } from "@/lib/meta";
 import { ttTrack } from "@/lib/tiktok";
-import { gaEvent, gaItem } from "@/lib/ga";
-import { fbqTrack, fbContent } from "@/lib/meta";
 
 const CART_KEY = "lady-luxe-cart";
 
@@ -70,9 +70,7 @@ export default function EnsembleAddToBag({
         pieces?: { sku: string; name: string; size: string; variant: string }[];
       }[] = raw ? JSON.parse(raw) : [];
       const summary = sizeSummary();
-      const existing = cart.find(
-        (l) => l.sku === sku && l.size === summary,
-      );
+      const existing = cart.find((l) => l.sku === sku && l.size === summary);
       if (existing) existing.quantity += 1;
       else
         cart.push({
@@ -109,7 +107,14 @@ export default function EnsembleAddToBag({
       <div style={{ display: "grid", gap: "0.9rem", margin: "1.2rem 0" }}>
         {pieces.map((p) => (
           <label key={p.sku} style={{ display: "grid", gap: "0.35rem" }}>
-            <span style={{ fontSize: "0.72rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--ll-gold-soft)" }}>
+            <span
+              style={{
+                fontSize: "0.72rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "var(--ll-gold-soft)",
+              }}
+            >
               {p.name}
             </span>
             <select

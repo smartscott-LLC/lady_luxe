@@ -21,31 +21,30 @@ export default function NewsletterPage() {
         <p className={styles.eyebrow}>The Lady Luxe Newsletter</p>
         <h1 className={styles.title}>The Private List</h1>
         <p className={styles.sub}>
-          One letter a month. The pieces arriving, the stories behind them,
-          and the occasions worth dressing for — before anyone else sees
-          them.
+          One letter a month. The pieces arriving, the stories behind them, and the occasions worth
+          dressing for — before anyone else sees them.
         </p>
 
         <div className={styles.perks}>
           <div className={styles.perk}>
             <span className={styles.star}>✦</span>
             <span>
-              <strong>First word</strong> — new arrivals and archive releases,
-              announced to the list first.
+              <strong>First word</strong> — new arrivals and archive releases, announced to the list
+              first.
             </span>
           </div>
           <div className={styles.perk}>
             <span className={styles.star}>✦</span>
             <span>
-              <strong>The member&rsquo;s discount</strong> — Club members on
-              the Private List take 10% off every order, every time.
+              <strong>The member&rsquo;s discount</strong> — Club members on the Private List take
+              10% off every order, every time.
             </span>
           </div>
           <div className={styles.perk}>
             <span className={styles.star}>✦</span>
             <span>
-              <strong>Kept to ourselves</strong> — one letter a month,
-              nothing more. Your address is never sold, never shared.
+              <strong>Kept to ourselves</strong> — one letter a month, nothing more. Your address is
+              never sold, never shared.
             </span>
           </div>
         </div>
@@ -55,11 +54,9 @@ export default function NewsletterPage() {
         </div>
 
         <p className={styles.disc}>
-          Joining the Private List alone starts the letters. For the 10%
-          member discount, also join the{" "}
-          <Link href="/club">Club</Link> — free, no card on file — and keep
-          your consent ticked. What we hold and what we never do: the{" "}
-          <Link href="/privacy">Privacy Policy</Link>.
+          Joining the Private List alone starts the letters. For the 10% member discount, also join
+          the <Link href="/club">Club</Link> — free, no card on file — and keep your consent ticked.
+          What we hold and what we never do: the <Link href="/privacy">Privacy Policy</Link>.
         </p>
 
         <Link href="/" className={styles.back}>

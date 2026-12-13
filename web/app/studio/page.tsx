@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { isStaff } from "@/lib/staff";
 import { createClient } from "@/utils/supabase/client";
 import styles from "./studio.module.css";
-
-import { isStaff } from "@/lib/staff";
 
 type Sheet = {
   id: string;
@@ -84,7 +83,7 @@ export default function StudioPage() {
       );
       const text = await resp.text();
       if (!resp.ok) {
-        setMsg("Export failed: " + text.slice(0, 120));
+        setMsg(`Export failed: ${text.slice(0, 120)}`);
       } else {
         const blob = new Blob([text], { type: "text/csv" });
         const a = document.createElement("a");
@@ -96,7 +95,7 @@ export default function StudioPage() {
         await loadSheets();
       }
     } catch (e) {
-      setMsg("Export failed: " + String(e).slice(0, 120));
+      setMsg(`Export failed: ${String(e).slice(0, 120)}`);
     }
     setBusy(false);
   };
@@ -156,9 +155,7 @@ export default function StudioPage() {
                       {s.status}
                     </span>
                   </p>
-                  {s.emails?.length > 0 && (
-                    <p className={styles.emails}>{s.emails.join(", ")}</p>
-                  )}
+                  {s.emails?.length > 0 && <p className={styles.emails}>{s.emails.join(", ")}</p>}
                 </div>
                 <div className={styles.actions}>
                   <button className={styles.ghost} onClick={() => download(s)}>
@@ -174,10 +171,7 @@ export default function StudioPage() {
                     </button>
                   ))}
                   {s.status !== "submitted" && (
-                    <button
-                      className={styles.ghost}
-                      onClick={() => markSubmitted(s.id)}
-                    >
+                    <button className={styles.ghost} onClick={() => markSubmitted(s.id)}>
                       Mark submitted
                     </button>
                   )}

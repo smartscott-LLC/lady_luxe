@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ttTrack } from "@/lib/tiktok";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gaEvent, gaItem } from "@/lib/ga";
-import { fbqTrack, fbContent } from "@/lib/meta";
+import { fbContent, fbqTrack } from "@/lib/meta";
+import { ttTrack } from "@/lib/tiktok";
 import styles from "./checkout.module.css";
 
 type CartLine = {
@@ -164,10 +164,7 @@ export default function CheckoutPage() {
         setStatus((s) => (s === "idle" ? "card-loading" : s));
         await loadSquareSdk();
         if (gen !== attachGenRef.current) return;
-        const payments = await window.Square!.payments(
-          SQUARE_APP_ID,
-          SQUARE_LOCATION_ID,
-        );
+        const payments = await window.Square!.payments(SQUARE_APP_ID, SQUARE_LOCATION_ID);
         if (gen !== attachGenRef.current) return;
         const card = await payments.card({});
         if (gen !== attachGenRef.current) return;
@@ -237,14 +234,11 @@ export default function CheckoutPage() {
       }
     }, 500);
     return () => clearTimeout(t);
-  }, [loaded, email, cart]);
+  }, [loaded, email, cart, code]);
 
   const setQty = (sku: string, variant: string | undefined, quantity: number) => {
-    const match = (l: CartLine) =>
-      l.sku === sku && (l.variant ?? "") === (variant ?? "");
-    const next = cart
-      .map((l) => (match(l) ? { ...l, quantity } : l))
-      .filter((l) => l.quantity > 0);
+    const match = (l: CartLine) => l.sku === sku && (l.variant ?? "") === (variant ?? "");
+    const next = cart.map((l) => (match(l) ? { ...l, quantity } : l)).filter((l) => l.quantity > 0);
     setCart(next);
     localStorage.setItem(CART_KEY, JSON.stringify(next));
   };
@@ -255,7 +249,13 @@ export default function CheckoutPage() {
       setError("Enter a valid email for the receipt.");
       return;
     }
-    if (!addr.name.trim() || !addr.line1.trim() || !addr.city.trim() || !addr.postal.trim() || !addr.country.trim()) {
+    if (
+      !addr.name.trim() ||
+      !addr.line1.trim() ||
+      !addr.city.trim() ||
+      !addr.postal.trim() ||
+      !addr.country.trim()
+    ) {
       setError("Enter the shipping address — the parcel needs a door.");
       return;
     }
@@ -343,7 +343,18 @@ export default function CheckoutPage() {
       setStatus("ready");
       setError(String(err instanceof Error ? err.message : err));
     }
-  }, [cart, email]);
+  }, [
+    cart,
+    email,
+    addr.postal.trim,
+    code,
+    addr.name.trim,
+    addr.country.trim,
+    addr.state.trim,
+    addr.line2.trim,
+    addr.line1.trim,
+    addr.city.trim,
+  ]);
 
   if (status === "paid" && result) {
     return (
@@ -351,8 +362,8 @@ export default function CheckoutPage() {
         <div className={styles.done}>
           <h1>Thank you</h1>
           <p>
-            Order <strong>{result.order_id.slice(0, 8)}</strong> is confirmed —
-            ${result.total.toFixed(2)} charged. Duties ($
+            Order <strong>{result.order_id.slice(0, 8)}</strong> is confirmed — $
+            {result.total.toFixed(2)} charged. Duties ($
             {result.duty.toFixed(2)}) were prepaid by Lady Luxe.
           </p>
           {result.receipt_url && (
@@ -361,8 +372,7 @@ export default function CheckoutPage() {
             </a>
           )}
           <p className={styles.fine}>
-            Your order is forwarded to our atelier for fulfilment. Tracking
-            follows by email.
+            Your order is forwarded to our atelier for fulfilment. Tracking follows by email.
           </p>
           <Link href="/" className={styles.continue}>
             Continue browsing
@@ -401,12 +411,8 @@ export default function CheckoutPage() {
                     </p>
                   </div>
                   <div className={styles.qty}>
-                    <button onClick={() => setQty(l.sku, l.variant, l.quantity - 1)}>
-                      −
-                    </button>
-                    <button onClick={() => setQty(l.sku, l.variant, l.quantity + 1)}>
-                      +
-                    </button>
+                    <button onClick={() => setQty(l.sku, l.variant, l.quantity - 1)}>−</button>
+                    <button onClick={() => setQty(l.sku, l.variant, l.quantity + 1)}>+</button>
                   </div>
                 </div>
               ))}
@@ -431,21 +437,17 @@ export default function CheckoutPage() {
                 </p>
                 <p className={styles.duty}>
                   <span>Duties (prepaid by Lady Luxe)*</span>
-                  <span>
-                    {pricing ? `$${pricing.duty.toFixed(2)}` : "collected at checkout"}
-                  </span>
+                  <span>{pricing ? `$${pricing.duty.toFixed(2)}` : "collected at checkout"}</span>
                 </p>
               </div>
               {pricing && pricing.discount === 0 && status !== "paid" && (
                 <p className={styles.fine} style={{ color: "var(--ll-gold-soft)" }}>
-                  Members of the Club on the Private List take 10% off every
-                  order — <Link href="/club">join free</Link>.
+                  Members of the Club on the Private List take 10% off every order —{" "}
+                  <Link href="/club">join free</Link>.
                 </p>
               )}
               <p className={styles.fine}>
-                <span
-                  style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
-                >
+                <span style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                   <span>House courtesy code</span>
                   <input
                     value={code}
@@ -461,9 +463,7 @@ export default function CheckoutPage() {
                     }}
                   />
                   {pricing?.honored_code === "SEEN10" && (
-                    <span style={{ color: "var(--ll-gold, #D4AF37)" }}>
-                      honored — thank you
-                    </span>
+                    <span style={{ color: "var(--ll-gold, #D4AF37)" }}>honored — thank you</span>
                   )}
                 </span>
               </p>
@@ -480,10 +480,9 @@ export default function CheckoutPage() {
                   loading="lazy"
                 />
                 <p>
-                  The Lady Luxe gift presentation — the black box, the garnet
-                  ribbon, the house seal — is being prepared for the house and
-                  will be offered as an addition to any order. Until then, every
-                  piece travels in its maker&rsquo;s own packaging, dressed just
+                  The Lady Luxe gift presentation — the black box, the garnet ribbon, the house seal
+                  — is being prepared for the house and will be offered as an addition to any order.
+                  Until then, every piece travels in its maker&rsquo;s own packaging, dressed just
                   as carefully.
                 </p>
               </div>
@@ -581,11 +580,7 @@ export default function CheckoutPage() {
               </label>
               <div id="card-container" className={styles.cardBox} />
               {error && <p className={styles.error}>{error}</p>}
-              <button
-                className={styles.pay}
-                onClick={submit}
-                disabled={status !== "ready"}
-              >
+              <button className={styles.pay} onClick={submit} disabled={status !== "ready"}>
                 {status === "submitting"
                   ? "Processing…"
                   : status === "card-loading"
@@ -593,9 +588,8 @@ export default function CheckoutPage() {
                     : `Pay $${(pricing?.total ?? subtotal + shipping).toFixed(2)}*`}
               </button>
               <p className={styles.fine}>
-                * The charge also includes duties &amp; import charges, prepaid
-                and handled by Lady Luxe — itemised line by line on your Square
-                receipt, never re-billed.
+                * The charge also includes duties &amp; import charges, prepaid and handled by Lady
+                Luxe — itemised line by line on your Square receipt, never re-billed.
               </p>
             </div>
           </div>

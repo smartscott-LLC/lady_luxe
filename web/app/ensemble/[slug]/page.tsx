@@ -1,10 +1,10 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
-import ProductGallery from "@/components/ProductGallery";
+import { Suspense } from "react";
 import AddToBag from "@/components/AddToBag";
 import EnsembleAddToBag from "@/components/EnsembleAddToBag";
+import ProductGallery from "@/components/ProductGallery";
+import { createClient } from "@/utils/supabase/server";
 import styles from "../../product/[slug]/product.module.css";
 
 export const metadata = {
@@ -76,15 +76,13 @@ function EnsembleView({ bundle }: { bundle: Bundle }) {
         </nav>
 
         <div className={styles.grid}>
-            <div className={styles.stageColumn}>
-              <ProductGallery media={bundle.media ?? []} name={bundle.name} />
-            </div>
+          <div className={styles.stageColumn}>
+            <ProductGallery media={bundle.media ?? []} name={bundle.name} />
+          </div>
           <div className={styles.infoColumn}>
             <p className={styles.brand}>Composed by the house</p>
             <h1 className={styles.name}>{bundle.name}</h1>
-            <p className={styles.tag}>
-              {bundle.pieces}-piece ensemble · numbered on release
-            </p>
+            <p className={styles.tag}>{bundle.pieces}-piece ensemble · numbered on release</p>
             <p className={styles.price}>
               ${bundle.price.toFixed(2)}
               <span className={styles.currency}> USD</span>
@@ -100,8 +98,8 @@ function EnsembleView({ bundle }: { bundle: Bundle }) {
               <span>Entered in the house record · numbered on release</span>
             </div>
             <p className={styles.fine}>
-              Ensembles are composed by the house and entered in the archive —
-              the set ships as one order in official packaging.
+              Ensembles are composed by the house and entered in the archive — the set ships as one
+              order in official packaging.
             </p>
             <div className="mt-4">
               {bundle.piece_sizes.length > 0 ? (
@@ -109,9 +107,7 @@ function EnsembleView({ bundle }: { bundle: Bundle }) {
                   sku={bundle.sku}
                   name={bundle.name}
                   price={bundle.price}
-                  image={
-                    (bundle.media ?? []).find((m) => m.type === "image")?.url
-                  }
+                  image={(bundle.media ?? []).find((m) => m.type === "image")?.url}
                   pieces={bundle.piece_sizes}
                 />
               ) : (
@@ -119,9 +115,7 @@ function EnsembleView({ bundle }: { bundle: Bundle }) {
                   sku={bundle.sku}
                   name={bundle.name}
                   price={bundle.price}
-                  image={
-                    (bundle.media ?? []).find((m) => m.type === "image")?.url
-                  }
+                  image={(bundle.media ?? []).find((m) => m.type === "image")?.url}
                 />
               )}
             </div>
@@ -132,11 +126,7 @@ function EnsembleView({ bundle }: { bundle: Bundle }) {
   );
 }
 
-export default async function EnsemblePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function EnsemblePage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <Suspense fallback={<div className={styles.page} />}>
       <EnsembleLoader params={params} />

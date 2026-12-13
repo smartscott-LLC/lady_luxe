@@ -1,6 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import CollectionBrowser from "@/components/CollectionBrowser";
 import styles from "./products.module.css";
 
@@ -22,9 +22,8 @@ export default function ProductsPage() {
         <p className={styles.eyebrow}>The Maison</p>
         <h1 className={styles.title}>The Collection</h1>
         <p className={styles.sub}>
-          Every live piece of the house on one page — search it, filter it by
-          house, order it as it suits you. Each piece dispatches within 24
-          hours in plain, discreet packaging.
+          Every live piece of the house on one page — search it, filter it by house, order it as it
+          suits you. Each piece dispatches within 24 hours in plain, discreet packaging.
         </p>
         <Suspense fallback={<p className={styles.empty}>Opening the collection…</p>}>
           <CollectionBrowser />

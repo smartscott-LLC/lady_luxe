@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import styles from "./bag.module.css";
 
@@ -14,7 +14,6 @@ type CartLine = {
   price: number;
   quantity: number;
 };
-type SizeOption = { sku: string; size: string };
 type PricedLine = CartLine & { image?: string; duty_rate: number };
 
 const CART_KEY = "lady-luxe-cart";
@@ -57,10 +56,7 @@ export default function BagPage() {
           .from("products")
           .select("sku, retail_price, wholesale_cost, duty_rate, media, status")
           .in("sku", skus),
-        supabase
-          .from("bundles")
-          .select("sku, price, media")
-          .in("sku", skus),
+        supabase.from("bundles").select("sku, price, media").in("sku", skus),
       ]);
       const bySku = new Map((products ?? []).map((r: any) => [r.sku, r]));
       const bundleBySku = new Map((bundles ?? []).map((r: any) => [r.sku, r]));
@@ -68,9 +64,12 @@ export default function BagPage() {
       const next = lines.map((l) => {
         const row = bySku.get(l.sku);
         const bundle = bundleBySku.get(l.sku);
-        const media = Array.isArray(row?.media) ? row.media : Array.isArray(bundle?.media) ? bundle.media : [];
-        const image =
-          (media.find((m: any) => m.type === "image")?.url as string) ?? l.image;
+        const media = Array.isArray(row?.media)
+          ? row.media
+          : Array.isArray(bundle?.media)
+            ? bundle.media
+            : [];
+        const image = (media.find((m: any) => m.type === "image")?.url as string) ?? l.image;
         // the price the customer was shown, re-derived from the catalog:
         // products → retail_price (wholesale × markup only if retail is unset);
         // ensembles → the bundle's own price. Never a second markup.
@@ -103,8 +102,7 @@ export default function BagPage() {
 
   const setQty = (sku: string, variant: string | undefined, qty: number) => {
     if (!lines) return;
-    const match = (l: CartLine) =>
-      l.sku === sku && (l.variant ?? "") === (variant ?? "");
+    const match = (l: CartLine) => l.sku === sku && (l.variant ?? "") === (variant ?? "");
     update(
       lines
         .map((l) => (match(l) ? { ...l, quantity: Math.max(0, Math.min(10, qty)) } : l))
@@ -121,8 +119,7 @@ export default function BagPage() {
     .filter((l) => l.sku.startsWith("LL-GIFT-"))
     .reduce((s, l) => s + l.price * l.quantity, 0);
   const shippable = Math.max(0, subtotal - donationTotal);
-  const shipping =
-    shippable === 0 || shippable >= FREE_SHIPPING_OVER ? 0 : FLAT_SHIPPING;
+  const shipping = shippable === 0 || shippable >= FREE_SHIPPING_OVER ? 0 : FLAT_SHIPPING;
   const total = subtotal + duty + shipping;
 
   if (lines === null || priced === null) {
@@ -174,13 +171,20 @@ export default function BagPage() {
                   {l.size && <p className={styles.lineSize}>Size {l.size}</p>}
                   <p className={styles.linePrice}>${l.price.toFixed(2)} USD</p>
                   <div className={styles.qty}>
-                    <button onClick={() => setQty(l.sku, l.variant, l.quantity - 1)} aria-label="decrease">−</button>
-                    <span className={styles.qtyNum}>{l.quantity}</span>
-                    <button onClick={() => setQty(l.sku, l.variant, l.quantity + 1)} aria-label="increase">+</button>
                     <button
-                      className={styles.remove}
-                      onClick={() => setQty(l.sku, l.variant, 0)}
+                      onClick={() => setQty(l.sku, l.variant, l.quantity - 1)}
+                      aria-label="decrease"
                     >
+                      −
+                    </button>
+                    <span className={styles.qtyNum}>{l.quantity}</span>
+                    <button
+                      onClick={() => setQty(l.sku, l.variant, l.quantity + 1)}
+                      aria-label="increase"
+                    >
+                      +
+                    </button>
+                    <button className={styles.remove} onClick={() => setQty(l.sku, l.variant, 0)}>
                       Remove
                     </button>
                   </div>
@@ -193,7 +197,10 @@ export default function BagPage() {
           <aside className={styles.panel}>
             <h2 className={styles.panelTitle}>The Sum</h2>
             <div className={styles.rows}>
-              <p><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></p>
+              <p>
+                <span>Subtotal</span>
+                <span>${subtotal.toFixed(2)}</span>
+              </p>
               <p>
                 <span>Shipping &amp; Handling</span>
                 <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
@@ -214,8 +221,8 @@ export default function BagPage() {
               Continue browsing
             </Link>
             <p className={styles.fine}>
-              Duties &amp; import charges are prepaid by Lady Luxe — shown here,
-              charged once, never re-billed.
+              Duties &amp; import charges are prepaid by Lady Luxe — shown here, charged once, never
+              re-billed.
             </p>
           </aside>
         </div>

@@ -20,14 +20,21 @@ export default function SiteFooter() {
         <div className="row">
           <div className="col-lg-4 mb-5 mb-lg-0">
             <Link href="/" className="ll-footer-brand mb-4">
-              <img className="ll-emblem" src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
+              <img
+                className="ll-emblem"
+                src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp"
+                alt="Lady Luxe emblem"
+              />
               <span className="ll-script ll-brand-word">Lady Luxe</span>
             </Link>
             <p>
-              A maison de couture for the midnight hours. Evening wear in garnet, amaranth and
-              gold — cut, finished and archived by hand.
+              A maison de couture for the midnight hours. Evening wear in garnet, amaranth and gold
+              — cut, finished and archived by hand.
             </p>
-            <p className="ll-felipa ll-footer-motto" style={{ color: "var(--ll-gold-soft)", fontSize: ".95rem", lineHeight: 1.8 }}>
+            <p
+              className="ll-felipa ll-footer-motto"
+              style={{ color: "var(--ll-gold-soft)", fontSize: ".95rem", lineHeight: 1.8 }}
+            >
               {MOTTO}
             </p>
             <div className="mt-4">
@@ -61,7 +68,9 @@ export default function SiteFooter() {
             </p>
           </div>
           <div className="col-lg-5 col-md-8">
-            <h3 className="ll-eyebrow mb-4"><Link href="/newsletter">The Private List</Link></h3>
+            <h3 className="ll-eyebrow mb-4">
+              <Link href="/newsletter">The Private List</Link>
+            </h3>
             <p style={{ color: "rgba(237,231,199,.65)", fontSize: ".92rem" }}>
               Collection previews and archive releases, before anyone else. One letter a month —
               lifestyle, fashion notes, new releases &amp; member perks.

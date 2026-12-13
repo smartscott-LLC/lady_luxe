@@ -1,8 +1,8 @@
-import { Suspense } from "react";
-import Link from "next/link";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
+import Link from "next/link";
+import { Suspense } from "react";
 import styles from "./blog.module.css";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
@@ -52,9 +52,7 @@ export default function BlogPage() {
       <div className={styles.inner}>
         <p className={styles.eyebrow}>The Lady Luxe Journal</p>
         <h1 className={styles.title}>After Dark</h1>
-        <p className={styles.sub}>
-          Trends, care rituals, escapades and stories from the maison.
-        </p>
+        <p className={styles.sub}>Trends, care rituals, escapades and stories from the maison.</p>
         <Suspense fallback={<p className={styles.empty}>Opening the journal…</p>}>
           <PostIndex />
         </Suspense>

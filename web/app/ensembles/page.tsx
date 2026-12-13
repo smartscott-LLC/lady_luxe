@@ -1,7 +1,7 @@
-import { Suspense } from "react";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/server";
+import { Suspense } from "react";
 import LuxeStreamBind from "@/components/LuxeStreamBind";
+import { createClient } from "@/utils/supabase/server";
 import styles from "./ensembles.module.css";
 
 /**
@@ -20,19 +20,15 @@ async function EnsemblesCollection() {
 
   const ensembles = data ?? [];
   if (ensembles.length === 0) {
-    return (
-      <p className={styles.empty}>
-        The ensembles are being composed — return shortly.
-      </p>
-    );
+    return <p className={styles.empty}>The ensembles are being composed — return shortly.</p>;
   }
 
   return (
     <>
       <LuxeStreamBind />
       <p className={styles.count}>
-        {ensembles.length} set{ensembles.length === 1 ? "" : "s"} · composed by
-        the house · numbered on release
+        {ensembles.length} set{ensembles.length === 1 ? "" : "s"} · composed by the house · numbered
+        on release
       </p>
       <div className={styles.grid}>
         {ensembles.map((b: any) => {
@@ -41,15 +37,14 @@ async function EnsemblesCollection() {
           const film = media.find((m: any) => m.type === "turntable" && m.mp4);
           const pieces = b.bundle_items?.[0]?.count ?? 0;
           return (
-            <Link key={b.sku} href={`/ensemble/${b.sku}`} className={`ll-video-card ${styles.card}`}>
+            <Link
+              key={b.sku}
+              href={`/ensemble/${b.sku}`}
+              className={`ll-video-card ${styles.card}`}
+            >
               <div className={styles.cardMedia}>
                 {film ? (
-                  <video
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                  >
+                  <video muted loop playsInline preload="metadata">
                     <source src={film.mp4} type="video/mp4" />
                   </video>
                 ) : img ? (
@@ -60,13 +55,9 @@ async function EnsemblesCollection() {
                 )}
                 <div className="ll-video-card__scrim" />
               </div>
-              <span className={styles.pieces}>
-                {pieces}-piece set
-              </span>
+              <span className={styles.pieces}>{pieces}-piece set</span>
               <span className={styles.name}>{b.name}</span>
-              <span className={styles.price}>
-                ${Number(b.price).toFixed(2)}
-              </span>
+              <span className={styles.price}>${Number(b.price).toFixed(2)}</span>
             </Link>
           );
         })}
@@ -82,14 +73,10 @@ export default function EnsemblesPage() {
         <p className={styles.eyebrow}>Custom Combinations</p>
         <h1 className={styles.title}>Ensembles</h1>
         <p className={styles.sub}>
-          Lady Luxe Signature Collections — hand-chosen arrangements,
-          masterfully selected for their unrivaled opulence and elegance.
+          Lady Luxe Signature Collections — hand-chosen arrangements, masterfully selected for their
+          unrivaled opulence and elegance.
         </p>
-        <Suspense
-          fallback={
-            <p className={styles.empty}>The ensembles are being composed…</p>
-          }
-        >
+        <Suspense fallback={<p className={styles.empty}>The ensembles are being composed…</p>}>
           <EnsemblesCollection />
         </Suspense>
       </div>

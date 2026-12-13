@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { serviceReady, serviceSelect, servicePatch } from "@/lib/service-db";
+import { servicePatch, serviceReady, serviceSelect } from "@/lib/service-db";
 
 /**
  * Consent sync — one intent, two surfaces.
@@ -66,7 +66,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "not the consent owner" }, { status: 403 });
   }
 
-  const members = await serviceSelect("members", `select=id&email=eq.${encodeURIComponent(email)}&limit=1`);
+  const members = await serviceSelect(
+    "members",
+    `select=id&email=eq.${encodeURIComponent(email)}&limit=1`,
+  );
   if (!members || members.length === 0) {
     return NextResponse.json({ ok: true, synced: false, note: "no member" });
   }
@@ -74,24 +77,21 @@ export async function POST(request: Request) {
   if (consent) {
     // idempotent upsert — an existing row is cleared of a past leave
     // because this toggle is a fresh, explicit opt-in by the owner of it
-    const up = await fetch(
-      `${process.env.SUPABASE_URL}/rest/v1/subscribers?on_conflict=email`,
-      {
-        method: "POST",
-        headers: {
-          apikey: process.env.SUPABASE_SECRET_KEY ?? "",
-          Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY ?? ""}`,
-          "Content-Type": "application/json",
-          Prefer: "resolution=merge-duplicates,return=minimal",
-        },
-        body: JSON.stringify({
-          email,
-          source: "club",
-          unsubscribed_at: null,
-          confirmed_at: new Date().toISOString(),
-        }),
+    const up = await fetch(`${process.env.SUPABASE_URL}/rest/v1/subscribers?on_conflict=email`, {
+      method: "POST",
+      headers: {
+        apikey: process.env.SUPABASE_SECRET_KEY ?? "",
+        Authorization: `Bearer ${process.env.SUPABASE_SECRET_KEY ?? ""}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal",
       },
-    );
+      body: JSON.stringify({
+        email,
+        source: "club",
+        unsubscribed_at: null,
+        confirmed_at: new Date().toISOString(),
+      }),
+    });
     if (!up.ok) {
       return NextResponse.json(
         { error: "list sync failed", detail: (await up.text()).slice(0, 160) },

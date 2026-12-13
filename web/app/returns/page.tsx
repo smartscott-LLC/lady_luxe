@@ -21,34 +21,27 @@ export default function ReturnsPage() {
         <p className={styles.eyebrow}>The House Rules</p>
         <h1 className={styles.title}>Returns &amp; Delivery</h1>
         <p className={styles.sub}>
-          Every piece leaves the house within 24 hours, in plain, discreet
-          packaging. If anything is less than perfect, this is how we make it
-          right — quickly, quietly, and in writing.
+          Every piece leaves the house within 24 hours, in plain, discreet packaging. If anything is
+          less than perfect, this is how we make it right — quickly, quietly, and in writing.
         </p>
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>A piece not as it should be</h2>
           <div className={styles.text}>
             <p>
-              In the rare circumstance that a piece arrives damaged or your
-              order falls short, write to{" "}
-              <a href="mailto:info@ladyluxeclub.com">info@ladyluxeclub.com</a>{" "}
-              <strong>within 24 hours of receipt</strong> — your order number,
-              the piece in question, and what went wrong. A photograph helps us
-              act immediately.
+              In the rare circumstance that a piece arrives damaged or your order falls short, write
+              to <a href="mailto:info@ladyluxeclub.com">info@ladyluxeclub.com</a>{" "}
+              <strong>within 24 hours of receipt</strong> — your order number, the piece in
+              question, and what went wrong. A photograph helps us act immediately.
             </p>
             <p>
-              If a parcel arrives visibly damaged, please{" "}
-              <strong>sign for it as “DAMAGED”</strong> — the carrier’s record
-              is what protects your claim.
+              If a parcel arrives visibly damaged, please <strong>sign for it as “DAMAGED”</strong>{" "}
+              — the carrier’s record is what protects your claim.
             </p>
             <p>
-              Once we hear from you, we will reply with written instructions
-              for what happens next.{" "}
-              <strong>
-                No piece may be returned without that written authorisation
-              </strong>{" "}
-              — it is how we keep the trail clean and your remedy fast.
+              Once we hear from you, we will reply with written instructions for what happens next.{" "}
+              <strong>No piece may be returned without that written authorisation</strong> — it is
+              how we keep the trail clean and your remedy fast.
             </p>
           </div>
         </section>
@@ -63,9 +56,8 @@ export default function ReturnsPage() {
               <li>Pieces whose original packaging has been unsealed or broken</li>
             </ul>
             <p style={{ marginTop: "1rem" }}>
-              For hygiene, lingerie returns ask one thing of every piece: that
-              it comes home as it left — unworn, unwashed, in its original
-              unbroken packaging.
+              For hygiene, lingerie returns ask one thing of every piece: that it comes home as it
+              left — unworn, unwashed, in its original unbroken packaging.
             </p>
           </div>
         </section>
@@ -74,11 +66,10 @@ export default function ReturnsPage() {
           <h2 className={styles.sectionTitle}>When a parcel goes missing</h2>
           <div className={styles.text}>
             <p>
-              In the unlikely event an order disappears in transit, write to us
-              with <strong>your order number and tracking details</strong>. We
-              open the trace with the carrier on your behalf and follow their
-              procedures to resolution — a replacement or refund follows the
-              moment the carrier’s trace concludes.
+              In the unlikely event an order disappears in transit, write to us with{" "}
+              <strong>your order number and tracking details</strong>. We open the trace with the
+              carrier on your behalf and follow their procedures to resolution — a replacement or
+              refund follows the moment the carrier’s trace concludes.
             </p>
           </div>
         </section>
@@ -87,17 +78,14 @@ export default function ReturnsPage() {
           <h2 className={styles.sectionTitle}>Refunds</h2>
           <div className={styles.text}>
             <p>
-              Approved returns are refunded promptly to the original payment
-              method once the piece is back in our hands and checked. Shipping
-              charges are handled case by case — a fault in the piece is never
-              your cost to carry.
+              Approved returns are refunded promptly to the original payment method once the piece
+              is back in our hands and checked. Shipping charges are handled case by case — a fault
+              in the piece is never your cost to carry.
             </p>
             <p>
               Approved returns travel to the returns desk:{" "}
-              <strong>
-                Lady Luxe, 700 E 8th St., Unit 14E, Kansas City, MO 64106, USA
-              </strong>{" "}
-              — the full instructions arrive with your written authorisation.
+              <strong>Lady Luxe, 700 E 8th St., Unit 14E, Kansas City, MO 64106, USA</strong> — the
+              full instructions arrive with your written authorisation.
             </p>
           </div>
         </section>
@@ -108,16 +96,15 @@ export default function ReturnsPage() {
           <h2 className={styles.sectionTitle}>Delivery, as promised</h2>
           <div className={styles.text}>
             <p>
-              Orders leave the house the same day when placed before 1pm UK
-              time, Monday to Friday — carried by Royal Mail, DPD or FedEx, in
-              plain unmarked boxes. A tracking note follows the moment your
-              piece is dispatched, and shipping is a flat $9.95 — complimentary
+              Orders leave the house the same day when placed before 1pm UK time, Monday to Friday —
+              carried by Royal Mail, DPD or FedEx, in plain unmarked boxes. A tracking note follows
+              the moment your piece is dispatched, and shipping is a flat $9.95 — complimentary
               above $150.
             </p>
             <p>
               Questions at any step —{" "}
-              <a href="mailto:info@ladyluxeclub.com">info@ladyluxeclub.com</a>.
-              A person answers, always.
+              <a href="mailto:info@ladyluxeclub.com">info@ladyluxeclub.com</a>. A person answers,
+              always.
             </p>
           </div>
         </section>

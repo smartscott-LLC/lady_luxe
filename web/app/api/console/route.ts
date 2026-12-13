@@ -6,10 +6,9 @@
  * Gated twice: the Supabase session must hold the studio allowlist
  * email, and the upstream gate requires the CONSOLE_KEY.
  */
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
-
+import { type NextRequest, NextResponse } from "next/server";
 import { isStaff } from "@/lib/staff";
+import { createClient } from "@/utils/supabase/server";
 
 const FORGE_URL = process.env.FORGE_URL ?? "https://forge.ladyluxeclub.com";
 const CONSOLE_KEY = process.env.CONSOLE_KEY ?? "";
@@ -110,7 +109,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ sessionId, reply });
   } catch (e) {
     return NextResponse.json(
-      { error: "console unreachable: " + String(e).slice(0, 120) },
+      { error: `console unreachable: ${String(e).slice(0, 120)}` },
       { status: 502 },
     );
   }

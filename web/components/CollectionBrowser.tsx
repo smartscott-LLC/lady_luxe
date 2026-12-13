@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { brandFromSupplierSku } from "@/lib/brand";
+import { useEffect, useMemo, useState } from "react";
 import styles from "../app/products/products.module.css";
 
 interface Item {

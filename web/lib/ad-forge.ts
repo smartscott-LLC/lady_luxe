@@ -18,8 +18,7 @@ export const HOUSE_BRAND = {
   industry: "Maison de Couture · Luxury Evening Intimates",
   tagline: "A maison de couture for the midnight hours. You deserve to be seen.",
   tone: "Poised, intimate, editorial luxury — garnet silk and gold craftsmanship.",
-  audience:
-    "Discerning women and luxury gift shoppers seeking composed, numbered ensembles.",
+  audience: "Discerning women and luxury gift shoppers seeking composed, numbered ensembles.",
   primaryColor: "#D4AF37",
   accentColor: "#8B1E3F",
 } as const;
@@ -33,11 +32,16 @@ export const ANGLES = [
 ] as const;
 export type Angle = (typeof ANGLES)[number];
 
-export const REFINES = ["Shorter & punchier", "More urgent", "The Circle VIP", "As written"] as const;
+export const REFINES = [
+  "Shorter & punchier",
+  "More urgent",
+  "The Circle VIP",
+  "As written",
+] as const;
 
 export const LANGS = ["English", "French", "Spanish", "Italian", "German"] as const;
 
-const money = (p: number | null) => (p != null ? `$${p.toFixed(2)}` : "");
+const _money = (p: number | null) => (p != null ? `$${p.toFixed(2)}` : "");
 
 export interface AdPackage {
   hook: string;
@@ -75,7 +79,7 @@ export function buildAdPackage({
   };
 
   let hook = customHook?.trim() || angleHooks[angle];
-  let headline = itemName;
+  const headline = itemName;
   let cta =
     angle === "Numbered Release" ? "Claim Yours Now" : isHouse ? "Shop Ensemble" : "Shop the Look";
 
@@ -132,7 +136,8 @@ export function buildAdPackage({
     targetUrl,
     hookVariations,
     ugcScript,
-    hashtags: "#LadyLuxeAtelier #LadyLuxeClub #MidnightCollection #LuxuryLingerie #EveningIntimates",
+    hashtags:
+      "#LadyLuxeAtelier #LadyLuxeClub #MidnightCollection #LuxuryLingerie #EveningIntimates",
   };
 }
 
@@ -167,7 +172,11 @@ export const RATIOS = ["9:16", "4:5", "1:1"] as const;
 export type Ratio = (typeof RATIOS)[number];
 
 export function ratioDims(r: Ratio): { w: number; h: number } {
-  return r === "9:16" ? { w: 720, h: 1280 } : r === "1:1" ? { w: 900, h: 900 } : { w: 800, h: 1000 };
+  return r === "9:16"
+    ? { w: 720, h: 1280 }
+    : r === "1:1"
+      ? { w: 900, h: 900 }
+      : { w: 800, h: 1000 };
 }
 
 /** The AtelierOS luxury canvas — obsidian ground, brand glow, couture frame. */
@@ -254,7 +263,7 @@ export function renderAdVisual({
       const lines: string[] = [];
       let cur = "";
       for (const word of words) {
-        const test = cur ? cur + " " + word : word;
+        const test = cur ? `${cur} ${word}` : word;
         if (ctx.measureText(test).width > w - 140 && cur) {
           lines.push(cur);
           cur = word;
@@ -262,11 +271,14 @@ export function renderAdVisual({
       }
       if (cur) lines.push(cur);
       const show = lines.slice(0, 3);
-      show.forEach((ln, i) => ctx.fillText(ln, w / 2, bandY + 30 + i * 40));
+      for (let i = 0; i < show.length; i++) {
+        ctx.fillText(show[i], w / 2, bandY + 30 + i * 40);
+      }
 
       // CTA band
       const btnY = h - 110;
-      const btnLabel = price != null ? `${cta.toUpperCase()} · $${price.toFixed(2)}` : cta.toUpperCase();
+      const btnLabel =
+        price != null ? `${cta.toUpperCase()} · $${price.toFixed(2)}` : cta.toUpperCase();
       ctx.font = "600 15px sans-serif";
       const tw = ctx.measureText(btnLabel).width + 48;
       ctx.fillStyle = primary;
@@ -290,7 +302,13 @@ export function renderAdVisual({
         const scale = Math.max(w / img.width, h / img.height);
         ctx.save();
         ctx.globalAlpha = 0.9;
-        ctx.drawImage(img, (w - img.width * scale) / 2, (h - img.height * scale) / 2 - 40, img.width * scale, img.height * scale);
+        ctx.drawImage(
+          img,
+          (w - img.width * scale) / 2,
+          (h - img.height * scale) / 2 - 40,
+          img.width * scale,
+          img.height * scale,
+        );
         ctx.restore();
         finish();
       };

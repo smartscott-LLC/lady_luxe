@@ -103,12 +103,7 @@ function cleanCopy(s: string): string {
     .slice(0, 4900);
 }
 
-function descriptionFor(
-  name: string,
-  brand: string,
-  story: string,
-  sizes: unknown,
-): string {
+function descriptionFor(name: string, brand: string, story: string, sizes: unknown): string {
   const written = cleanCopy(story ?? "");
   if (written) return written;
   // factual fallback — nothing invented, only what the row and the flow
@@ -145,9 +140,7 @@ async function fetchProductItems(): Promise<FeedItem[]> {
     if (row.sku.startsWith("LL-GIFT-")) continue; // gifts are given, not merchandised
     const media = Array.isArray(row.media) ? (row.media as { type?: string; url?: string }[]) : [];
     const image =
-      media.find((m) => m.type === "image" && m.url)?.url ??
-      media.find((m) => m.url)?.url ??
-      "";
+      media.find((m) => m.type === "image" && m.url)?.url ?? media.find((m) => m.url)?.url ?? "";
     if (!image) continue; // a listing without an image is refused by every platform
     const brand = brandFromSupplierSku(row.supplier_sku ?? "");
     const sizes = Array.isArray(row.sizes) ? (row.sizes as { size?: string }[]) : [];
@@ -174,10 +167,7 @@ async function fetchProductItems(): Promise<FeedItem[]> {
  * piece. Pieces that exist only inside ensembles are not here.
  */
 export async function fetchFeedItems(): Promise<FeedItem[]> {
-  const [ensembles, products] = await Promise.all([
-    fetchEnsembleItems(),
-    fetchProductItems(),
-  ]);
+  const [ensembles, products] = await Promise.all([fetchEnsembleItems(), fetchProductItems()]);
   return [...ensembles, ...products];
 }
 
@@ -200,9 +190,7 @@ async function fetchEnsembleItems(): Promise<FeedItem[]> {
   for (const row of rows) {
     const media = Array.isArray(row.media) ? (row.media as { type?: string; url?: string }[]) : [];
     const image =
-      media.find((m) => m.type === "image" && m.url)?.url ??
-      media.find((m) => m.url)?.url ??
-      "";
+      media.find((m) => m.type === "image" && m.url)?.url ?? media.find((m) => m.url)?.url ?? "";
     if (!image) continue;
     const written = cleanCopy(row.story ?? "");
     items.push({
@@ -269,18 +257,42 @@ ${entries}
 
 export function toCsv(items: FeedItem[]): string {
   const HEADERS = [
-    "id", "title", "description", "link", "image_link",
-    "condition", "availability", "price", "brand",
-    "google_product_category", "product_type", "identifier_exists",
-    "age_group", "gender", "color", "size",
+    "id",
+    "title",
+    "description",
+    "link",
+    "image_link",
+    "condition",
+    "availability",
+    "price",
+    "brand",
+    "google_product_category",
+    "product_type",
+    "identifier_exists",
+    "age_group",
+    "gender",
+    "color",
+    "size",
   ];
   const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
   const rows = items.map((it) =>
     [
-      it.id, it.title, it.description, it.link, it.image,
-      "new", "in stock", `${it.price.toFixed(2)} USD`, it.brand,
-      it.category, it.brand, "no",
-      "adult", "female", it.color, it.size,
+      it.id,
+      it.title,
+      it.description,
+      it.link,
+      it.image,
+      "new",
+      "in stock",
+      `${it.price.toFixed(2)} USD`,
+      it.brand,
+      it.category,
+      it.brand,
+      "no",
+      "adult",
+      "female",
+      it.color,
+      it.size,
     ]
       .map(cell)
       .join(","),

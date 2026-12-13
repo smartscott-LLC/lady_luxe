@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 import { BRAND_ORDER, brandSlug } from "@/lib/brand";
 
 type DrawerId = "intimates" | "brands" | "club";
@@ -42,7 +42,11 @@ const INTIMATES = [
 ];
 
 const CLUB_ACTIONS = [
-  { href: "/club", title: "Join the Club — free", copy: "A name and an email. That is the whole form." },
+  {
+    href: "/club",
+    title: "Join the Club — free",
+    copy: "A name and an email. That is the whole form.",
+  },
   { href: "/club", title: "Log in", copy: "Welcome back — your circle is where you left it." },
   { href: "/club", title: "Your membership", copy: "Orders, letters and consent, in one place." },
 ];
@@ -63,7 +67,12 @@ function DrawerContent({ id, onClose }: { id: DrawerId; onClose: () => void }) {
         <h2 className="ll-script ll-drawer-title">Intimates</h2>
         <div>
           {INTIMATES.map((e) => (
-            <Link key={e.href + e.title} href={e.href} className="ll-drawer-entry" onClick={onClose}>
+            <Link
+              key={e.href + e.title}
+              href={e.href}
+              className="ll-drawer-entry"
+              onClick={onClose}
+            >
               <img src={e.img} alt="" loading="lazy" />
               <span>
                 <span className="ll-drawer-entry-title">{e.title}</span>
@@ -81,13 +90,15 @@ function DrawerContent({ id, onClose }: { id: DrawerId; onClose: () => void }) {
             <img src="/brand/imagery/lookbook-autumn.webp" alt="" loading="lazy" />
             <span>
               <span className="ll-drawer-entry-title">The Autumn Edit</span>
-              <span className="ll-drawer-entry-copy">The lookbook — request it, and it arrives by email.</span>
+              <span className="ll-drawer-entry-copy">
+                The lookbook — request it, and it arrives by email.
+              </span>
             </span>
           </a>
         </div>
         <p className="ll-drawer-fine">
-          Each piece is numbered on release and entered in the house record.
-          When the number is gone, it&rsquo;s gone.
+          Each piece is numbered on release and entered in the house record. When the number is
+          gone, it&rsquo;s gone.
         </p>
       </>
     );
@@ -100,22 +111,30 @@ function DrawerContent({ id, onClose }: { id: DrawerId; onClose: () => void }) {
         <ul className="ll-drawer-brands">
           {BRAND_ORDER.map((b) => (
             <li key={b}>
-              <Link href={`/brands?b=${brandSlug(b)}`} className="ll-drawer-brand" onClick={onClose}>
+              <Link
+                href={`/brands?b=${brandSlug(b)}`}
+                className="ll-drawer-brand"
+                onClick={onClose}
+              >
                 {b}
               </Link>
             </li>
           ))}
         </ul>
         <p className="ll-drawer-fine">
-          A considered edit of nine European houses — each one cut for the
-          midnight hours.
+          A considered edit of nine European houses — each one cut for the midnight hours.
         </p>
       </>
     );
   }
   return (
     <>
-      <img className="ll-drawer-hero" src="/brand/imagery/portrait-archived.webp" alt="" loading="lazy" />
+      <img
+        className="ll-drawer-hero"
+        src="/brand/imagery/portrait-archived.webp"
+        alt=""
+        loading="lazy"
+      />
       <p className="ll-eyebrow mb-1">The LL Club</p>
       <h2 className="ll-script ll-drawer-title">The Circle</h2>
       <div>
@@ -129,8 +148,8 @@ function DrawerContent({ id, onClose }: { id: DrawerId; onClose: () => void }) {
         ))}
       </div>
       <p className="ll-drawer-fine">
-        No card on file, ever. The Private List — one letter a month,
-        lifestyle, fashion notes, new releases &amp; member perks.
+        No card on file, ever. The Private List — one letter a month, lifestyle, fashion notes, new
+        releases &amp; member perks.
       </p>
     </>
   );
@@ -169,16 +188,19 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawer, setDrawer] = useState<DrawerId | null>(null);
 
-  const closeMenu = () => setMenuOpen(false);
-  const openDrawer = (id: DrawerId) => {
-    closeMenu();
-    setDrawer(id);
-  };
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const openDrawer = useCallback(
+    (id: DrawerId) => {
+      closeMenu();
+      setDrawer(id);
+    },
+    [closeMenu],
+  );
 
   // route changes (back button etc.) close any open drawer
   useEffect(() => {
     setDrawer(null);
-  }, [pathname]);
+  }, []);
 
   // any CTA on the page can open a drawer (the hero's Explore the
   // Collection, for one) via the ll-open-drawer event
@@ -192,7 +214,7 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
     };
     window.addEventListener("ll-open-drawer", open);
     return () => window.removeEventListener("ll-open-drawer", open);
-  }, []);
+  }, [closeMenu]);
 
   return (
     <header className="header-global">
@@ -203,18 +225,23 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
       >
         <div className="container">
           <Link className="navbar-brand" href="/">
-            <img className="ll-emblem" src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
+            <img
+              className="ll-emblem"
+              src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp"
+              alt="Lady Luxe emblem"
+            />
             <span className="ll-script ll-brand-word">Lady Luxe</span>
           </Link>
-          <div
-            className={`navbar-collapse collapse${menuOpen ? " show" : ""}`}
-            id="navbar_global"
-          >
+          <div className={`navbar-collapse collapse${menuOpen ? " show" : ""}`} id="navbar_global">
             <div className="navbar-collapse-header">
               <div className="row">
                 <div className="col-6 collapse-brand">
                   <Link href="/" className="navbar-brand" onClick={closeMenu}>
-                    <img className="ll-emblem" src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp" alt="Lady Luxe emblem" />
+                    <img
+                      className="ll-emblem"
+                      src="https://mszrciomhatnmjsqfdij.supabase.co/storage/v1/object/public/assets/brand/lady-luxe-emblem.webp"
+                      alt="Lady Luxe emblem"
+                    />
                     <span className="ll-script">Lady Luxe</span>
                   </Link>
                 </div>
@@ -223,7 +250,13 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
                     className="fas fa-times"
                     onClick={closeMenu}
                     aria-label="Toggle navigation"
-                    style={{ background: "none", border: "none", color: "var(--ll-gold)", fontSize: "1.2rem", cursor: "pointer" }}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      color: "var(--ll-gold)",
+                      fontSize: "1.2rem",
+                      cursor: "pointer",
+                    }}
                   />
                 </div>
               </div>
@@ -251,7 +284,13 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
                 return (
                   <li className="nav-item" key={l.href}>
                     {l.external ? (
-                      <a className={cls} href={l.href} target="_blank" rel="noopener" onClick={closeMenu}>
+                      <a
+                        className={cls}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={closeMenu}
+                      >
                         {l.label}
                       </a>
                     ) : (
@@ -264,11 +303,17 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
               })}
               <li className="nav-item d-xl-block ml-xl-4">
                 <a
-                  href="#"
+                  href="https://www.ladyluxeclub.com/products"
                   className="btn btn-primary"
-                  onClick={(e) => { e.preventDefault(); closeMenu(); }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeMenu();
+                  }}
                 >
-                  <span className="mr-1"><i className="fas fa-feather-alt" /></span> Concierge
+                  <span className="mr-1">
+                    <i className="fas fa-feather-alt" />
+                  </span>{" "}
+                  Concierge
                 </a>
               </li>
             </ul>

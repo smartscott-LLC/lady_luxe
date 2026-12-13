@@ -23,8 +23,12 @@
 }
 
 @keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .group {
@@ -42,7 +46,9 @@
   max-width: 180px;
   object-fit: contain;
   filter: saturate(0.35) opacity(0.75);
-  transition: filter 0.35s ease, transform 0.35s ease;
+  transition:
+    filter 0.35s ease,
+    transform 0.35s ease;
 }
 
 .group :global(img:hover),

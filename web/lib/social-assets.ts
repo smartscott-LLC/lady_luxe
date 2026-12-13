@@ -52,14 +52,11 @@ function shape(kind: StudioAsset["kind"], it: CatalogItem): StudioAsset {
           durationS: tt.duration_s,
         }
       : null,
-    stills: media
-      .filter((m) => m.type === "image" && m.url)
-      .map((m) => m.url!),
+    stills: media.filter((m) => m.type === "image" && m.url).map((m) => m.url!),
   };
 }
 
-export const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 
 export async function fetchStudioAssets(): Promise<{
   products: StudioAsset[];
@@ -67,15 +64,18 @@ export async function fetchStudioAssets(): Promise<{
 }> {
   const H = { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "" };
   const [pRes, bRes] = await Promise.all([
-    fetch(`${SUPABASE_URL}/rest/v1/products?select=sku,name,retail_price,media&status=eq.live&order=name`, { headers: H }),
-    fetch(`${SUPABASE_URL}/rest/v1/bundles?select=sku,name,price,media&live=eq.true&order=name`, { headers: H }),
+    fetch(
+      `${SUPABASE_URL}/rest/v1/products?select=sku,name,retail_price,media&status=eq.live&order=name`,
+      { headers: H },
+    ),
+    fetch(`${SUPABASE_URL}/rest/v1/bundles?select=sku,name,price,media&live=eq.true&order=name`, {
+      headers: H,
+    }),
   ]);
-  const products = ((await pRes.json()) as CatalogItem[] | null)?.map((p) =>
-    shape("product", p),
-  ) ?? [];
-  const ensembles = ((await bRes.json()) as CatalogItem[] | null)?.map((b) =>
-    shape("ensemble", b),
-  ) ?? [];
+  const products =
+    ((await pRes.json()) as CatalogItem[] | null)?.map((p) => shape("product", p)) ?? [];
+  const ensembles =
+    ((await bRes.json()) as CatalogItem[] | null)?.map((b) => shape("ensemble", b)) ?? [];
   return { products, ensembles };
 }
 

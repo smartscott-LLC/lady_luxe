@@ -108,7 +108,9 @@
   border: 1px solid var(--ll-gold-25, rgba(212, 175, 55, 0.25));
   font-size: 16px;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .qty button:hover {
@@ -211,7 +213,9 @@
   text-transform: none;
   letter-spacing: normal;
   outline: none;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 
 .email:focus {
@@ -238,7 +242,9 @@
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .pay:hover:enabled {

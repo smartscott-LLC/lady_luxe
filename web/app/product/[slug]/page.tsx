@@ -1,12 +1,12 @@
-import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { createClient } from "@/utils/supabase/server";
-import { brandFromSupplierSku, brandSlug } from "@/lib/brand";
-import { sanitizeCopy, OCCASION_TAGS } from "@/lib/policy-safe";
-import ProductGallery from "@/components/ProductGallery";
+import { Suspense } from "react";
 import AddToBag from "@/components/AddToBag";
+import ProductGallery from "@/components/ProductGallery";
+import { brandFromSupplierSku, brandSlug } from "@/lib/brand";
+import { OCCASION_TAGS, sanitizeCopy } from "@/lib/policy-safe";
+import { createClient } from "@/utils/supabase/server";
 import styles from "./product.module.css";
 
 const RETAIL_MARKUP = 2.4;
@@ -39,7 +39,7 @@ async function getProduct(slug: string): Promise<Product | null> {
   const { data } = await supabase
     .from("products")
     .select(
-      "sku, name, tag, supplier_sku, wholesale_cost, retail_price, duty_rate, media, story, sizes"
+      "sku, name, tag, supplier_sku, wholesale_cost, retail_price, duty_rate, media, story, sizes",
     )
     .eq("sku", decodeURIComponent(slug))
     .eq("status", "live")
@@ -58,12 +58,11 @@ export async function generateMetadata({
     return { title: "Not found — Lady Luxe" };
   }
   const brand = brandFromSupplierSku(product.supplier_sku);
-  const description =
-    sanitizeCopy(
-      product.story ??
-        product.tag ??
-        `${product.name} by ${brand} — luxury eveningwear from the maison, dispatched plain and discreet from the United Kingdom.`,
-    ).slice(0, 155) + "…";
+  const description = `${sanitizeCopy(
+    product.story ??
+      product.tag ??
+      `${product.name} by ${brand} — luxury eveningwear from the maison, dispatched plain and discreet from the United Kingdom.`,
+  ).slice(0, 155)}…`;
   const image = (Array.isArray(product.media) ? product.media : []).find(
     (mm) => mm.type === "image" && mm.url,
   )?.url;
@@ -79,13 +78,7 @@ export async function generateMetadata({
   };
 }
 
-function ProductView({
-  product,
-  from,
-}: {
-  product: Product;
-  from?: string;
-}) {
+function ProductView({ product, from }: { product: Product; from?: string }) {
   const media = Array.isArray(product.media) ? product.media : [];
   const images = media.filter((m) => m.type === "image" && m.url);
   const retail = Number(product.retail_price) || Number(product.wholesale_cost) * RETAIL_MARKUP;
@@ -104,7 +97,9 @@ function ProductView({
         product.story ??
           product.tag ??
           `${product.name} — composed, numbered and archived by the house.`,
-      ) + " " + OCCASION_TAGS,
+      ) +
+      " " +
+      OCCASION_TAGS,
     brand: { "@type": "Brand", name: brandFromSupplierSku(product.supplier_sku) },
     image: images.slice(0, 4).map((m) => m.url),
     offers: {
@@ -175,9 +170,7 @@ function ProductView({
               <span className={styles.badge}>Dispatched in 24h</span>
             </div>
 
-            {product.story && (
-              <p className={styles.story}>{product.story}</p>
-            )}
+            {product.story && <p className={styles.story}>{product.story}</p>}
 
             <AddToBag
               sku={product.sku}
@@ -186,10 +179,9 @@ function ProductView({
               sizes={product.sizes ?? undefined}
             />
             <p className={styles.fine}>
-              Duties &amp; import charges are prepaid by Lady Luxe — the price
-              above is the price. Orders dispatch within 24 hours (weekdays),
-              tracked worldwide, in discreet packaging with no reference to
-              any supplier.
+              Duties &amp; import charges are prepaid by Lady Luxe — the price above is the price.
+              Orders dispatch within 24 hours (weekdays), tracked worldwide, in discreet packaging
+              with no reference to any supplier.
             </p>
           </div>
         </div>

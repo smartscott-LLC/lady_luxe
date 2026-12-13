@@ -27,9 +27,7 @@ export default function OpenDrawerButton({
         lineHeight: "inherit",
       }}
       onClick={() =>
-        window.dispatchEvent(
-          new CustomEvent("ll-open-drawer", { detail: { drawer } }),
-        )
+        window.dispatchEvent(new CustomEvent("ll-open-drawer", { detail: { drawer } }))
       }
     >
       {children}

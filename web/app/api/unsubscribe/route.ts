@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { serviceReady, serviceSelect, servicePatch } from "@/lib/service-db";
+import { servicePatch, serviceReady, serviceSelect } from "@/lib/service-db";
 
 /**
  * Unsubscribe — one link serves both lists.
@@ -83,10 +83,10 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const token = (searchParams.get("token") ?? "").trim();
   if (!token) {
-    return new NextResponse(
-      page("Unsubscribe", "<div>This link is missing its key.</div>"),
-      { status: 400, headers: { "Content-Type": "text/html; charset=utf-8" } },
-    );
+    return new NextResponse(page("Unsubscribe", "<div>This link is missing its key.</div>"), {
+      status: 400,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
   }
 
   const target = await resolveToken(token);
@@ -113,9 +113,7 @@ export async function GET(request: Request) {
 
   const isClub = target.list === "club";
   const masked = maskEmail(target.email);
-  const heading = isClub
-    ? "Turning off the Club letters?"
-    : "Leaving the Private List?";
+  const heading = isClub ? "Turning off the Club letters?" : "Leaving the Private List?";
   const detail = isClub
     ? `This silences the promotional letters to <strong>${masked}</strong>. Your membership stays exactly as it is — orders, tiers and history untouched.`
     : `This removes <strong>${masked}</strong> from the monthly letter. One click, no ceremony.`;
@@ -208,11 +206,9 @@ export async function POST(request: Request) {
   });
   // the monthly letter follows: silencing the Club letters silences the
   // Private List for the same address
-  await servicePatch(
-    "subscribers",
-    `email=eq.${encodeURIComponent(target.email)}`,
-    { unsubscribed_at: now },
-  );
+  await servicePatch("subscribers", `email=eq.${encodeURIComponent(target.email)}`, {
+    unsubscribed_at: now,
+  });
   return new NextResponse(
     page(
       "Club letters",

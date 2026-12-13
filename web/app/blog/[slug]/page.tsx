@@ -1,7 +1,7 @@
-import Link from "next/link";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import styles from "./post.module.css";
 
@@ -19,10 +19,21 @@ function loadPost(slug: string) {
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, "utf-8");
   const { data, content } = matter(raw);
-  return { title: data.title ?? "", category: data.category ?? "", metaDescription: data.metaDescription ?? "", cover: data.cover ?? "", date: data.date ?? "", content };
+  return {
+    title: data.title ?? "",
+    category: data.category ?? "",
+    metaDescription: data.metaDescription ?? "",
+    cover: data.cover ?? "",
+    date: data.date ?? "",
+    content,
+  };
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Record<string, any>> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Record<string, any>> {
   const { slug } = await params;
   const post = loadPost(slug);
   if (!post) return {};
@@ -40,7 +51,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <main className={styles.page}>
         <div className={styles.inner}>
           <h1 className={styles.title}>This page has slipped away…</h1>
-          <Link href="/blog" className={styles.back}>← The Journal</Link>
+          <Link href="/blog" className={styles.back}>
+            ← The Journal
+          </Link>
         </div>
       </main>
     );
@@ -72,7 +85,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className={styles.prose}>
           <ReactMarkdown>{post.content}</ReactMarkdown>
         </div>
-        <Link href="/blog" className={styles.back}>← The Journal</Link>
+        <Link href="/blog" className={styles.back}>
+          ← The Journal
+        </Link>
       </div>
     </main>
   );

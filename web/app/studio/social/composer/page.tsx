@@ -1,20 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/client";
-import { containsFlagged, sanitizeCopy } from "@/lib/policy-safe";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PLATFORM_IDS, PLATFORM_META } from "@/lib/platforms";
-import {
-  cardImage,
-  fetchStudioAssets,
-  type StudioAsset,
-} from "@/lib/social-assets";
+import { containsFlagged, sanitizeCopy } from "@/lib/policy-safe";
+import { cardImage, fetchStudioAssets, type StudioAsset } from "@/lib/social-assets";
+import { isStaff } from "@/lib/staff";
+import { createClient } from "@/utils/supabase/client";
 import styles from "../social.module.css";
 
-import { isStaff } from "@/lib/staff";
-
-type Picked = { asset: StudioAsset; media: { type: string; url: string; poster?: string; alt?: string }[] };
+type Picked = {
+  asset: StudioAsset;
+  media: { type: string; url: string; poster?: string; alt?: string }[];
+};
 
 /**
  * The Composer — pick the pieces, write the copy once through the
@@ -66,7 +64,9 @@ export default function ComposerPage() {
   const flagged = containsFlagged(copy);
 
   const tightest = useMemo(() => {
-    const limits = [...platforms].map((p) => PLATFORM_META[p as keyof typeof PLATFORM_META]?.limit ?? 500);
+    const limits = [...platforms].map(
+      (p) => PLATFORM_META[p as keyof typeof PLATFORM_META]?.limit ?? 500,
+    );
     return limits.length ? Math.min(...limits) : 500;
   }, [platforms]);
 
@@ -119,7 +119,7 @@ export default function ComposerPage() {
       setDestination("");
       setWhen("");
     } catch (e) {
-      setMsg("Save failed: " + String(e).slice(0, 140));
+      setMsg(`Save failed: ${String(e).slice(0, 140)}`);
     }
     setBusy(false);
   }, [picks, copy, platforms, clean, destination, when, supabase]);
@@ -180,7 +180,11 @@ export default function ComposerPage() {
         {picks.length > 0 && (
           <div className={styles.chosen}>
             {picks.map((p) => (
-              <div key={p.asset.sku} className={styles.chosenChip} onClick={() => toggleAsset(p.asset)}>
+              <div
+                key={p.asset.sku}
+                className={styles.chosenChip}
+                onClick={() => toggleAsset(p.asset)}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={cardImage(p.asset)} alt={p.asset.name} />
                 {p.asset.sku}
@@ -193,7 +197,11 @@ export default function ComposerPage() {
           {filtered.map((a) => {
             const on = picks.some((p) => p.asset.sku === a.sku);
             return (
-              <button key={a.sku} className={`${styles.pickCard} ${on ? styles.pickOn : ""}`} onClick={() => toggleAsset(a)}>
+              <button
+                key={a.sku}
+                className={`${styles.pickCard} ${on ? styles.pickOn : ""}`}
+                onClick={() => toggleAsset(a)}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className={styles.pickImg} src={cardImage(a)} alt={a.name} loading="lazy" />
                 <div className={styles.pickBody}>

@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 
@@ -32,10 +32,7 @@ export async function POST(request: Request) {
   const signature = request.headers.get("x-square-hmacsha256-signature") ?? "";
 
   if (!SIGNATURE_KEY) {
-    return NextResponse.json(
-      { error: "webhook key not configured" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "webhook key not configured" }, { status: 500 });
   }
   if (!signature) {
     return NextResponse.json({ error: "missing signature" }, { status: 401 });
@@ -83,10 +80,7 @@ export async function POST(request: Request) {
     paymentId = payment.id ?? "";
     paymentStatus = payment.status ?? "";
   } catch (parseErr) {
-    console.log(
-      "[square-webhook] parse failed:",
-      String(parseErr).slice(0, 120),
-    );
+    console.log("[square-webhook] parse failed:", String(parseErr).slice(0, 120));
     return NextResponse.json({ ok: true, note: "parse failed — acknowledged" });
   }
 
@@ -123,10 +117,7 @@ export async function POST(request: Request) {
       }
       return NextResponse.json({ ok: true, event: type, note: "no change" });
     } catch (syncErr) {
-      console.log(
-        "[square-webhook] sync failed:",
-        String(syncErr).slice(0, 160),
-      );
+      console.log("[square-webhook] sync failed:", String(syncErr).slice(0, 160));
       return NextResponse.json(
         { ok: true, event: type, syncError: String(syncErr).slice(0, 120) },
         { status: 200 },

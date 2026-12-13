@@ -43,7 +43,7 @@ export default function NewsletterForm() {
     } catch {
       setState("error");
       setMsg(
-        "The letters are being re-inked. Write to info@ladyluxeclub.com and we will add you by hand."
+        "The letters are being re-inked. Write to info@ladyluxeclub.com and we will add you by hand.",
       );
     }
   }
@@ -69,9 +69,7 @@ export default function NewsletterForm() {
         </div>
       </div>
       <small className="d-block mt-3" style={{ color: "rgba(237,231,199,.45)" }}>
-        {state === "done" || state === "error"
-          ? msg
-          : "We keep your address to ourselves. Always."}
+        {state === "done" || state === "error" ? msg : "We keep your address to ourselves. Always."}
       </small>
     </form>
   );

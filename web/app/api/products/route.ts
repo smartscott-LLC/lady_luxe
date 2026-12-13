@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
 import { brandFromSupplierSku } from "@/lib/brand";
 import { containsFlagged, sanitizeCopy } from "@/lib/policy-safe";
+import { createClient } from "@/utils/supabase/server";
 
 /**
  * The compact catalog for the Collection browser — the live pieces with

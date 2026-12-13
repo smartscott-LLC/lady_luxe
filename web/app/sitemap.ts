@@ -1,7 +1,7 @@
-import type { MetadataRoute } from "next";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
+import type { MetadataRoute } from "next";
 import { createClient } from "@/utils/supabase/server";
 
 const BASE = "https://www.ladyluxeclub.com";

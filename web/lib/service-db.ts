@@ -27,11 +27,7 @@ export async function serviceSelect<T = Record<string, unknown>>(
   }
 }
 
-export async function servicePatch(
-  table: string,
-  query: string,
-  body: object,
-): Promise<boolean> {
+export async function servicePatch(table: string, query: string, body: object): Promise<boolean> {
   try {
     const resp = await fetch(`${URL_}/rest/v1/${table}?${query}`, {
       method: "PATCH",

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendClubWelcome } from "@/lib/mail";
-import { serviceReady, serviceSelect, servicePatch } from "@/lib/service-db";
+import { servicePatch, serviceReady, serviceSelect } from "@/lib/service-db";
 
 /**
  * The Club welcome letter.
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "invalid body" }, { status: 400 });
   }
-  if (!email || !email.includes("@")) {
+  if (!email?.includes("@")) {
     return NextResponse.json({ error: "email required" }, { status: 400 });
   }
 
@@ -48,19 +48,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, sent: false, note: "already welcomed" });
   }
 
-  const result = await sendClubWelcome(
-    email,
-    name ?? member.display_name,
-    member.token,
-  );
+  const result = await sendClubWelcome(email, name ?? member.display_name, member.token);
 
   // the letter went out (or deliberately failed) — mark it sent either way
   // so a retry storm can't re-send; the runtime log holds the outcome
-  await servicePatch(
-    "members",
-    `email=eq.${encodeURIComponent(email)}`,
-    { welcome_sent_at: new Date().toISOString() },
-  );
+  await servicePatch("members", `email=eq.${encodeURIComponent(email)}`, {
+    welcome_sent_at: new Date().toISOString(),
+  });
 
   return NextResponse.json({ ok: true, sent: result.ok, error: result.error ?? null });
 }

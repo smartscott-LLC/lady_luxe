@@ -1,19 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/client";
-import { containsFlagged, sanitizeCopy } from "@/lib/policy-safe";
-import {
-  ANGLES,
-  LANGS,
-  localize,
-  renderAdVisual,
-  type Angle,
-  type Ratio,
-} from "@/lib/ad-forge";
-import { cardImage, fetchStudioAssets, type StudioAsset } from "@/lib/social-assets";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ANGLES, type Angle, LANGS, localize, type Ratio, renderAdVisual } from "@/lib/ad-forge";
 import { PLATFORM_IDS, PLATFORM_META, type PlatformId } from "@/lib/platforms";
+import { containsFlagged, sanitizeCopy } from "@/lib/policy-safe";
+import { cardImage, fetchStudioAssets, type StudioAsset } from "@/lib/social-assets";
+import { createClient } from "@/utils/supabase/client";
 import styles from "../social.module.css";
 
 const FORMATS = [
@@ -30,26 +23,28 @@ const RATIOS_BY_FORMAT: Record<string, Ratio[]> = {
   story: ["4:5"],
 };
 
-interface AngleOption {
-  angle: string;
-  headline: string;
-  primaryText: string;
-  cta: string;
-  targetUrl: string;
-}
-
 /**
  * The Creative Studio — the house's ad generator. Everything it
  * produces lands in the queue as a draft; nothing publishes from
  * this surface without the owner's approval.
  */
+const angleHooks: Record<Angle, string> = {
+  "Luxury Editorial": "Composed as one gesture, never assembled from a catalog.",
+  "UGC Testimonial":
+    "POV: You finally found evening wear that feels like a private maison — not fast fashion.",
+  "Unboxing & Reveal": "Wait until you see the lace and the silhouette when the box opens.",
+  "Problem / Solution":
+    "Tired of piecing together intimates that never quite match in tone or silhouette?",
+  "Numbered Release": "Numbered on release, and entered in the house archive.",
+};
+
 export default function CreativeStudioPage() {
   const [loading, setLoading] = useState(true);
   const [assets, setAssets] = useState<StudioAsset[]>([]);
   const [query, setQuery] = useState("");
   const [chosenSku, setChosenSku] = useState("");
   const [angle, setAngle] = useState<Angle>("Luxury Editorial");
-  const [customHook, setCustomHook] = useState("");
+  const [customHook, _setCustomHook] = useState("");
   const [refine, setRefine] = useState("As written");
   const [format, setFormat] = useState("all");
   const [lang, setLang] = useState("English");
@@ -57,20 +52,16 @@ export default function CreativeStudioPage() {
   const [visuals, setVisuals] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  const [variantIdx, setVariantIdx] = useState(0);
+  const [_variantIdx, _setVariantIdx] = useState(0);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return assets.filter(
-      (a) =>
-        !q || a.name.toLowerCase().includes(q) || a.sku.toLowerCase().includes(q),
+      (a) => !q || a.name.toLowerCase().includes(q) || a.sku.toLowerCase().includes(q),
     );
   }, [assets, query]);
 
-  const asset = useMemo(
-    () => assets.find((a) => a.sku === chosenSku) ?? null,
-    [assets, chosenSku],
-  );
+  const asset = useMemo(() => assets.find((a) => a.sku === chosenSku) ?? null, [assets, chosenSku]);
 
   // load the catalog once signed in
   useEffect(() => {
@@ -80,19 +71,9 @@ export default function CreativeStudioPage() {
     });
   }, []);
 
-  const angleHooks: Record<Angle, string> = {
-    "Luxury Editorial": "Composed as one gesture, never assembled from a catalog.",
-    "UGC Testimonial":
-      "POV: You finally found evening wear that feels like a private maison — not fast fashion.",
-    "Unboxing & Reveal": "Wait until you see the lace and the silhouette when the box opens.",
-    "Problem / Solution":
-      "Tired of piecing together intimates that never quite match in tone or silhouette?",
-    "Numbered Release": "Numbered on release, and entered in the house archive.",
-  };
-
   const copy = useMemo(() => {
     if (!asset) return null;
-    let hook = customHook.trim() || angleHooks[angle];
+    const hook = customHook.trim() || angleHooks[angle];
     const priceText = asset.price != null ? ` ($${asset.price.toFixed(2)})` : "";
     let primary = `${hook}\n\nA maison de couture for the midnight hours — ${asset.name}${priceText}, composed by the house and entered in the archive.\n🔗 ${asset.pageUrl}`;
     let cta = "Shop Ensemble";
@@ -167,9 +148,11 @@ export default function CreativeStudioPage() {
       }));
       const { error } = await supabase.from("social_posts").insert(rows);
       if (error) throw new Error(error.message);
-      setMsg(`${rows.length} draft${rows.length === 1 ? "" : "s"} staged — the queue holds them for your approval.`);
+      setMsg(
+        `${rows.length} draft${rows.length === 1 ? "" : "s"} staged — the queue holds them for your approval.`,
+      );
     } catch (e) {
-      setMsg("Staging failed: " + String(e).slice(0, 140));
+      setMsg(`Staging failed: ${String(e).slice(0, 140)}`);
     }
     setBusy(false);
   }, [asset, visuals, platforms, shownCopy]);
@@ -286,7 +269,11 @@ export default function CreativeStudioPage() {
             <div className={styles.qItem} style={{ marginBottom: "1rem" }}>
               <div className={styles.qBody}>
                 <p className={styles.qCopy}>{shownCopy}</p>
-                {flagged && <p className={styles.qErr}>Flagged terms detected — the sanitized version above is what would post.</p>}
+                {flagged && (
+                  <p className={styles.qErr}>
+                    Flagged terms detected — the sanitized version above is what would post.
+                  </p>
+                )}
               </div>
             </div>
           </>
@@ -301,7 +288,9 @@ export default function CreativeStudioPage() {
         {Object.keys(visuals).length > 0 && (
           <>
             <h2 className={styles.h2}>The proofs</h2>
-            <div style={{ display: "flex", gap: "0.8rem", overflowX: "auto", paddingBottom: "0.5rem" }}>
+            <div
+              style={{ display: "flex", gap: "0.8rem", overflowX: "auto", paddingBottom: "0.5rem" }}
+            >
               {Object.entries(visuals).map(([r, url]) => (
                 <img
                   key={r}

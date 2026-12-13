@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/client";
+import { useCallback, useEffect, useState } from "react";
 import { PLATFORM_IDS, PLATFORM_META, type PlatformId } from "@/lib/platforms";
-import styles from "./social.module.css";
-
 import { isStaff } from "@/lib/staff";
+import { createClient } from "@/utils/supabase/client";
+import styles from "./social.module.css";
 
 type Connection = {
   id: string;
@@ -138,13 +137,13 @@ export default function SocialStudioPage() {
             return (
               <div key={id} className={`${styles.connCard} ${connected ? styles.connCardOn : ""}`}>
                 <p className={styles.connName}>{meta.label}</p>
-                <p className={`${styles.connState} ${connected ? styles.stateOn : styles.stateOff}`}>
+                <p
+                  className={`${styles.connState} ${connected ? styles.stateOn : styles.stateOff}`}
+                >
                   {stateText}
                 </p>
                 <p className={styles.connNote}>{meta.note}</p>
-                {!connected && (
-                  <p className={styles.connMeta}>the developer app opens the door</p>
-                )}
+                {!connected && <p className={styles.connMeta}>the developer app opens the door</p>}
                 {c?.token_expires_at && (
                   <p className={styles.connMeta}>
                     token renews {new Date(c.token_expires_at).toLocaleDateString()}
@@ -183,14 +182,16 @@ export default function SocialStudioPage() {
               )}
               <div className={styles.qBody}>
                 <div className={styles.qHead}>
-                  <span className={styles.qPlat}>{PLATFORM_META[p.platform]?.label ?? p.platform}</span>
+                  <span className={styles.qPlat}>
+                    {PLATFORM_META[p.platform]?.label ?? p.platform}
+                  </span>
                   <span className={styles.qStatus}>{p.status}</span>
                   <span className={styles.qTime}>
                     {new Date(p.scheduled_for ?? p.created_at).toLocaleString()}
                   </span>
                 </div>
                 <p className={styles.qCopy}>
-                  {p.content.length > 140 ? p.content.slice(0, 140) + "…" : p.content}
+                  {p.content.length > 140 ? `${p.content.slice(0, 140)}…` : p.content}
                 </p>
               </div>
             </div>

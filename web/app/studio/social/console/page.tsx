@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { isStaff } from "@/lib/staff";
 import { createClient } from "@/utils/supabase/client";
 import styles from "../social.module.css";
-
-import { isStaff } from "@/lib/staff";
 
 type Msg = { role: "you" | "house"; text: string };
 
@@ -35,7 +34,7 @@ export default function ConsolePage() {
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [msgs, busy]);
+  }, []);
 
   const send = useCallback(
     async (text: string) => {
@@ -50,12 +49,12 @@ export default function ConsolePage() {
         });
         const data = await res.json();
         if (data.sessionId) setSessionId(data.sessionId);
+        setMsgs((m) => [...m, { role: "house", text: data.reply || data.error || "…" }]);
+      } catch (e) {
         setMsgs((m) => [
           ...m,
-          { role: "house", text: data.reply || data.error || "…" },
+          { role: "house", text: `Connection failed: ${String(e).slice(0, 100)}` },
         ]);
-      } catch (e) {
-        setMsgs((m) => [...m, { role: "house", text: "Connection failed: " + String(e).slice(0, 100) }]);
       }
       setBusy(false);
     },

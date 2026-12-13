@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import TurntablePlayer, { TurntableMedia } from "@/components/TurntablePlayer";
+import TurntablePlayer, { type TurntableMedia } from "@/components/TurntablePlayer";
 import styles from "../app/product/[slug]/product.module.css";
 
 type MediaEntry = {
@@ -18,16 +18,8 @@ type MediaEntry = {
  * still (front / back / side) as a switchable view — the ensemble pages
  * share this styling through the same module.
  */
-export default function ProductGallery({
-  media,
-  name,
-}: {
-  media: MediaEntry[];
-  name: string;
-}) {
-  const tt = media.find((m) => m.type === "turntable" && m.mp4) as
-    | TurntableMedia
-    | undefined;
+export default function ProductGallery({ media, name }: { media: MediaEntry[]; name: string }) {
+  const tt = media.find((m) => m.type === "turntable" && m.mp4) as TurntableMedia | undefined;
   const images = media.filter((m) => m.type === "image" && m.url);
   const hasFilm = !!tt;
   const offset = hasFilm ? 1 : 0;
@@ -63,7 +55,13 @@ export default function ProductGallery({
               onClick={() => setActive(0)}
               aria-label="Film — 360 degrees"
             >
-              <video src={tt!.mp4} muted playsInline preload="none" poster={tt!.poster ?? images[0]?.url} />
+              <video
+                src={tt!.mp4}
+                muted
+                playsInline
+                preload="none"
+                poster={tt!.poster ?? images[0]?.url}
+              />
             </button>
           )}
           {images.map((m, i) => (

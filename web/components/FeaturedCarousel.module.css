@@ -32,7 +32,9 @@
   /* outer ring — third level */
   transform: translateX(calc(var(--d) * 13.5rem)) scale(0.74) translateY(1.4rem);
   opacity: 0.38;
-  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s;
+  transition:
+    transform 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.5s;
 }
 
 .center {

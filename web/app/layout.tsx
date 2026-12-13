@@ -1,45 +1,45 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Script from "next/script";
+import { Suspense } from "react";
 import "./globals.css";
-import SiteHeader, { SiteHeaderFallback } from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import LuxeRuntime from "@/components/LuxeRuntime";
 import BackToTop from "@/components/BackToTop";
-import { SOCIAL_URLS } from "@/lib/socials";
+import LuxeRuntime from "@/components/LuxeRuntime";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader, { SiteHeaderFallback } from "@/components/SiteHeader";
 import { getSiteAssets } from "@/lib/assets";
+import { SOCIAL_URLS } from "@/lib/socials";
 
 export async function generateMetadata(): Promise<Metadata> {
   const A = await getSiteAssets();
   return {
-  metadataBase: new URL("https://www.ladyluxeclub.com"),
-  title: "Lady Luxe — You deserve to be seen",
-  description:
-    "A maison de couture for the midnight hours. You deserve to be seen — luxury eveningwear in garnet, amaranth and gold, cut, finished and archived by hand.",
-  openGraph: {
-    type: "website",
-    siteName: "Lady Luxe",
-    title: "Lady Luxe — Maison de Couture",
+    metadataBase: new URL("https://www.ladyluxeclub.com"),
+    title: "Lady Luxe — You deserve to be seen",
     description:
-      "Evening wear in garnet, amaranth and gold — composed, numbered and archived by the house.",
-    locale: "en_US",
-    url: "https://www.ladyluxeclub.com",
-    images: [
-      {
-        url: A["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp",
-        width: 1536,
-        height: 864,
-        alt: "The Lady Luxe autumn campaign — garnet silk on the chaise",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lady Luxe — Maison de Couture",
-    description:
-      "Evening wear in garnet, amaranth and gold — composed, numbered and archived by the house.",
-    images: [A["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp"],
-  },
+      "A maison de couture for the midnight hours. You deserve to be seen — luxury eveningwear in garnet, amaranth and gold, cut, finished and archived by hand.",
+    openGraph: {
+      type: "website",
+      siteName: "Lady Luxe",
+      title: "Lady Luxe — Maison de Couture",
+      description:
+        "Evening wear in garnet, amaranth and gold — composed, numbered and archived by the house.",
+      locale: "en_US",
+      url: "https://www.ladyluxeclub.com",
+      images: [
+        {
+          url: A["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp",
+          width: 1536,
+          height: 864,
+          alt: "The Lady Luxe autumn campaign — garnet silk on the chaise",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Lady Luxe — Maison de Couture",
+      description:
+        "Evening wear in garnet, amaranth and gold — composed, numbered and archived by the house.",
+      images: [A["img-campaign-chaise"] ?? "/brand/imagery/campaign-chaise.webp"],
+    },
     icons: {
       icon: [
         { url: A["icon-favicon"] ?? "/brand/favicon.ico" },
@@ -50,9 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const A = await getSiteAssets();
   return (
     <html lang="en">
@@ -63,10 +61,7 @@ export default async function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&display=swap"
         />
         {/* Font Awesome (icons) — webfonts resolve relative to this path */}
-        <link
-          rel="stylesheet"
-          href="/vendor/@fortawesome/fontawesome-free/css/all.min.css"
-        />
+        <link rel="stylesheet" href="/vendor/@fortawesome/fontawesome-free/css/all.min.css" />
         {/* Combined brand + kit stylesheet: neumorphism → brand → theme (bump v on brand edits) */}
         <link rel="stylesheet" href={A["css-luxe-all"] ?? "/css/luxe-all.css"} />
       </head>

@@ -12,14 +12,7 @@
  * as legitimate as any fragrance named Obsession.
  */
 
-const HARD_FLAGGED = [
-  "erotic",
-  "fetish",
-  "bdsm",
-  "bondage",
-  "kinky",
-  "slutty",
-];
+const HARD_FLAGGED = ["erotic", "fetish", "bdsm", "bondage", "kinky", "slutty"];
 
 const SOFT_FLAGGED = [
   "erotic",

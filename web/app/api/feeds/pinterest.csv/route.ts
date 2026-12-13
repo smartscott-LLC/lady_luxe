@@ -1,7 +1,7 @@
-import { createClient } from "@/utils/supabase/server";
 import { brandFromSupplierSku } from "@/lib/brand";
+import { containsFlagged, OCCASION_TAGS, sanitizeCopy } from "@/lib/policy-safe";
 import { categoryFor } from "@/lib/product-feed";
-import { containsFlagged, sanitizeCopy, OCCASION_TAGS } from "@/lib/policy-safe";
+import { createClient } from "@/utils/supabase/server";
 
 /**
  * The Pinterest-safe catalog feed — /api/feeds/pinterest.csv
@@ -28,7 +28,7 @@ interface PinItem {
   category: string;
 }
 
-const INCLUDE_RE = /robe|corset|bridal|peignoir|gown/i;
+const _INCLUDE_RE = /robe|corset|bridal|peignoir|gown/i;
 
 export async function GET() {
   const supabase = await createClient();
@@ -80,8 +80,7 @@ export async function GET() {
     items.push({
       id: p.sku,
       title: sanitizeCopy(p.name),
-      description:
-        sanitizeCopy(p.story || `${p.name} by ${brand}.`) + " " + OCCASION_TAGS,
+      description: `${sanitizeCopy(p.story || `${p.name} by ${brand}.`)} ${OCCASION_TAGS}`,
       link: `${SITE}/product/${p.sku}`,
       image,
       price: Number(p.retail_price),
@@ -91,9 +90,18 @@ export async function GET() {
   }
 
   const HEADERS = [
-    "id", "title", "description", "link", "image_link",
-    "price", "availability", "condition", "brand",
-    "google_product_category", "product_type", "adult",
+    "id",
+    "title",
+    "description",
+    "link",
+    "image_link",
+    "price",
+    "availability",
+    "condition",
+    "brand",
+    "google_product_category",
+    "product_type",
+    "adult",
   ];
   const cell = (v: string) => `"${String(v).replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
   const rows = items.map((it) =>

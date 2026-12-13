@@ -117,7 +117,9 @@
   letter-spacing: normal;
   text-transform: none;
   outline: none;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 
 .input:focus {
@@ -147,7 +149,7 @@
 }
 
 .success {
-  color: var(--success-green, #7CB98F);
+  color: var(--success-green, #7cb98f);
   font-size: 0.82rem;
   margin: 0;
 }
@@ -164,7 +166,9 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .cta:hover:enabled {
@@ -214,7 +218,6 @@
 .link {
   color: var(--ll-gold);
 }
-
 
 /* ---- club crest ---- */
 .back {

@@ -127,7 +127,9 @@
   overflow: hidden;
   background: rgba(48, 0, 26, 0.45);
   text-decoration: none;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .card:hover {

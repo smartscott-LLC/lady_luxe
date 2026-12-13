@@ -4,18 +4,12 @@
  */
 export function gaEvent(event: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
-  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void })
-    .gtag;
+  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag === "function") gtag("event", event, params);
 }
 
 /** GA4 items array entry for ecommerce events. */
-export function gaItem(item: {
-  id: string;
-  name: string;
-  quantity: number;
-  price: number;
-}) {
+export function gaItem(item: { id: string; name: string; quantity: number; price: number }) {
   return {
     item_id: item.id,
     item_name: item.name,

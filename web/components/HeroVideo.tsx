@@ -17,7 +17,7 @@ export default function HeroVideo({ src }: { src: string }) {
     v.play().catch(() => {
       /* autoplay refusal: the fade overlay still carries the hero */
     });
-  }, [src]);
+  }, []);
 
   /* eslint-disable jsx-a11y/media-has-caption */
   return (

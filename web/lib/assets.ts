@@ -13,15 +13,12 @@
 
 export async function getSiteAssets(): Promise<Record<string, string>> {
   "use cache";
-  const base = (
-    process.env.SUPABASE_URL ??
-    process.env.NEXT_PUBLIC_SUPABASE_URL ??
-    ""
-  ).replace(/\/$/, "");
+  const base = (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(
+    /\/$/,
+    "",
+  );
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-    process.env.SUPABASE_PUBLISHABLE_KEY ??
-    "";
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_PUBLISHABLE_KEY ?? "";
   try {
     const resp = await fetch(`${base}/rest/v1/site_assets?select=key,url`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
@@ -37,10 +34,6 @@ export async function getSiteAssets(): Promise<Record<string, string>> {
 }
 
 /** The URL or a graceful fallback (the app's own copy, if it still exists). */
-export function assetOr(
-  assets: Record<string, string>,
-  key: string,
-  fallback: string,
-): string {
+export function assetOr(assets: Record<string, string>, key: string, fallback: string): string {
   return assets[key] ?? fallback;
 }

@@ -43,7 +43,10 @@ export function brandFromSupplierSku(supplierSku: string): string {
 
 /** URL slug for a brand: "Irall Erotic" → "irall-erotic" */
 export function brandSlug(brand: string): string {
-  return brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return brand
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 // Irall Erotic pieces carry the plain IRALL supplier prefix (the supplier
@@ -86,8 +89,10 @@ export function brandSkuLookup(brand: string): {
   }
   const overrides: Record<string, string> = {
     "Shirley of Hollywood": "SOH",
-    "Provocative": "PROPR",
+    Provocative: "PROPR",
   };
   const prefix = overrides[brand] ?? supplierPrefixForBrand(brand);
-  return prefix ? { mode: "prefix", values: [prefix] } : { mode: "prefix", values: [brand.toUpperCase()] };
+  return prefix
+    ? { mode: "prefix", values: [prefix] }
+    : { mode: "prefix", values: [brand.toUpperCase()] };
 }

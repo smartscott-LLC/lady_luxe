@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { createClient } from "@/utils/supabase/server";
 import { brandFromSupplierSku } from "@/lib/brand";
+import { createClient } from "@/utils/supabase/server";
 import styles from "./private-reserve.module.css";
 
 /** Private Reserve — every piece under $65, all houses, one collection. */
@@ -22,8 +22,8 @@ async function PrivateCollection() {
   return (
     <>
       <p className={styles.count}>
-        {products.length} piece{products.length === 1 ? "" : "s"} · all houses ·
-        same atelier, softer numbers
+        {products.length} piece{products.length === 1 ? "" : "s"} · all houses · same atelier,
+        softer numbers
       </p>
       <div className={styles.grid}>
         {products.map((p: any) => {
@@ -55,9 +55,8 @@ export default function PrivateReservePage() {
         <p className={styles.eyebrow}>Member of the House? Same houses, softer numbers.</p>
         <h1 className={styles.title}>Private Reserve</h1>
         <p className={styles.sub}>
-          The privately priced side of the maison — every piece under $65,
-          gathered from all the houses we carry. Nothing is discounted; it is
-          simply the gentler ledger.
+          The privately priced side of the maison — every piece under $65, gathered from all the
+          houses we carry. Nothing is discounted; it is simply the gentler ledger.
         </p>
         <Suspense fallback={<p className={styles.empty}>Opening the reserve…</p>}>
           <PrivateCollection />
