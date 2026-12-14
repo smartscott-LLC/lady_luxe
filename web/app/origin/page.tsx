@@ -11,7 +11,7 @@ import styles from "./origin.module.css";
 export const metadata = {
   title: "Product Origin — Lady Luxe",
   description:
-    "Who makes, sells and ships every Lady Luxe piece: Alterego, a registered trading name of D&AGF Ltd — registered office, company number, VAT ID and telephone.",
+    "Who makes, sells and ships every Lady Luxe piece — Alterego, a registered trading name of D&AGF Ltd — and who owns the store: smartscott.com LLC d/b/a Lady Luxe Artelier.",
 };
 
 const ORIGIN_JSONLD = {
@@ -105,6 +105,18 @@ export default function OriginPage() {
               </p>
               <p style={{ fontSize: ".9rem" }}>© 2020 Alterego</p>
             </div>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Who owns this store</h2>
+          <div className={styles.text}>
+            <p>
+              This storefront is owned and operated by <strong>smartscott.com LLC</strong>, doing
+              business as <strong>Lady Luxe Artelier</strong> — the name registered with the State
+              of Missouri as a fictitious name. The pieces themselves are sourced and dispatched by
+              Alterego, a registered trading name of D&amp;AGF Ltd, as detailed above.
+            </p>
           </div>
         </section>
 

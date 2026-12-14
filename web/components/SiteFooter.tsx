@@ -88,8 +88,9 @@ export default function SiteFooter() {
           Products are sourced and dispatched by <strong>Alterego</strong> — a registered trading
           name of D&amp;AGF Ltd, registered Company Number 06148322. Registered Office: Unit 11a,
           iPark, Innovation Drive, Hull, HU5 1SG, UK · VAT Number: GB907793685 · Telephone (UK)
-          01482 623934 · (International) +44 1482 623934 ·{" "}
-          <Link href="/origin">Product origin</Link>
+          01482 623934 · (International) +44 1482 623934 · Store owned and operated by
+          smartscott.com LLC d/b/a Lady Luxe Artelier, a fictitious name registered with the State
+          of Missouri · <Link href="/origin">Product origin</Link>
         </p>
         <div className="ll-footer-crest">
           <img src="/brand/imagery/crest-ivory.webp" alt="Lady Luxe crest" loading="lazy" />
@@ -111,7 +112,10 @@ export default function SiteFooter() {
             {" · "}
             <Link href="/club">The Club</Link>
           </span>
-          <span>Owned and operated by smartscott.com LLC · Built by smartscott.com LLC</span>
+          <span>
+            Owned and operated by smartscott.com LLC d/b/a Lady Luxe Artelier · Built by
+            smartscott.com LLC
+          </span>
         </div>
       </div>
     </footer>

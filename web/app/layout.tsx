@@ -102,6 +102,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               // Products are sold and dispatched by Alterego, a registered
               // trading name of D&AGF Ltd — the seller of record on receipts.
               legalName: "D&AGF Ltd",
+              alternateName: "Lady Luxe Artelier",
               vatID: "GB907793685",
               telephone: "+44 1482 623934",
               address: [

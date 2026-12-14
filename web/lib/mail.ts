@@ -130,7 +130,7 @@ function escapeHtml(s: string): string {
 const money = (n: number) =>
   `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-const footerBrand = `Lady Luxe · Maison de Couture · 700 E 8th St., Unit 14E, Kansas City, MO 64106 · Products sourced and dispatched by Alterego, a registered trading name of D&AGF Ltd (Company No. 06148322, VAT GB907793685), Unit 11a, iPark, Innovation Drive, Hull, HU5 1SG, UK · Tel: +44 1482 623934<br>
+const footerBrand = `Lady Luxe · Maison de Couture · Operated by smartscott.com LLC d/b/a Lady Luxe Artelier · 700 E 8th St., Unit 14E, Kansas City, MO 64106 · Products sourced and dispatched by Alterego, a registered trading name of D&AGF Ltd (Company No. 06148322, VAT GB907793685), Unit 11a, iPark, Innovation Drive, Hull, HU5 1SG, UK · Tel: +44 1482 623934<br>
 Questions, requests, anything at all — write to <a href="mailto:${REPLY_TO}" style="color:${GOLD_SOFT};text-decoration:none;">${REPLY_TO}</a>`;
 
 function unsubFooter(reason: string, url: string): string {
