@@ -99,14 +99,29 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 "A maison de couture for the midnight hours — evening wear composed, numbered and archived by the house.",
               slogan: "You deserve to be seen.",
               email: "info@ladyluxeclub.com",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "700 E 8th St., Unit 14E",
-                addressLocality: "Kansas City",
-                addressRegion: "MO",
-                postalCode: "64106",
-                addressCountry: "US",
-              },
+              // Products are sold and dispatched by Alterego, a registered
+              // trading name of D&AGF Ltd — the seller of record on receipts.
+              legalName: "D&AGF Ltd",
+              vatID: "GB907793685",
+              telephone: "+44 1482 623934",
+              address: [
+                {
+                  "@type": "PostalAddress",
+                  streetAddress: "700 E 8th St., Unit 14E",
+                  addressLocality: "Kansas City",
+                  addressRegion: "MO",
+                  postalCode: "64106",
+                  addressCountry: "US",
+                },
+                {
+                  "@type": "PostalAddress",
+                  name: "Registered Office",
+                  streetAddress: "Unit 11a, iPark, Innovation Drive",
+                  addressLocality: "Hull",
+                  postalCode: "HU5 1SG",
+                  addressCountry: "GB",
+                },
+              ],
               sameAs: SOCIAL_URLS,
             }),
           }}

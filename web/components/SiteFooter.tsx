@@ -84,6 +84,13 @@ export default function SiteFooter() {
           </div>
         </div>
         <hr />
+        <p className="ll-footer-legal">
+          Products are sourced and dispatched by <strong>Alterego</strong> — a registered trading
+          name of D&amp;AGF Ltd, registered Company Number 06148322. Registered Office: Unit 11a,
+          iPark, Innovation Drive, Hull, HU5 1SG, UK · VAT Number: GB907793685 · Telephone (UK)
+          01482 623934 · (International) +44 1482 623934 ·{" "}
+          <Link href="/origin">Product origin</Link>
+        </p>
         <div className="ll-footer-crest">
           <img src="/brand/imagery/crest-ivory.webp" alt="Lady Luxe crest" loading="lazy" />
         </div>
@@ -95,6 +102,8 @@ export default function SiteFooter() {
             <Link href="/products">The Collection</Link>
             {" · "}
             <Link href="/returns">Returns &amp; Delivery</Link>
+            {" · "}
+            <Link href="/origin">Product Origin</Link>
             {" · "}
             <Link href="/privacy">Privacy Policy</Link>
             {" · "}

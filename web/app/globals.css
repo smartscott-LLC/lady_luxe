@@ -45,3 +45,24 @@ body {
   color: var(--ll-gold, #d4af37);
   text-decoration: underline;
 }
+
+/* The registered-entity line above the crest — seller identity for
+   payment and advertising compliance. */
+.ll-footer-legal {
+  max-width: 62rem;
+  margin: 0 auto 1.25rem;
+  color: rgba(237, 231, 199, 0.45);
+  font-size: 0.72rem;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.ll-footer-legal a {
+  color: var(--ll-gold-soft, #e8c558);
+  text-decoration: none;
+}
+
+.ll-footer-legal a:hover {
+  color: var(--ll-gold, #d4af37);
+  text-decoration: underline;
+}
